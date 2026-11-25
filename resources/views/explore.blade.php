@@ -15,22 +15,22 @@
 
                     <div class="mb-3">
                         <label class="form-label small fw-bold">Kategori</label>
-                        @foreach(['Teknologi', 'Desain', 'Bisnis', 'Sains'] as $kat)
+                        @foreach($categories as $kat)
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="kategori[]" value="{{ $kat }}" id="kat_{{ $kat }}"
-                                {{ in_array($kat, (array) request('kategori')) ? 'checked' : '' }}>
-                            <label class="form-check-label small" for="kat_{{ $kat }}">{{ $kat }}</label>
+                            <input class="form-check-input" type="checkbox" name="kategori[]" value="{{ $kat->nama_kategori }}" id="kat_{{ $kat->id }}"
+                                {{ in_array($kat->nama_kategori, (array) request('kategori')) || in_array((string) $kat->id, (array) request('category_id')) ? 'checked' : '' }}>
+                            <label class="form-check-label small" for="kat_{{ $kat->id }}">{{ $kat->nama_kategori }}</label>
                         </div>
                         @endforeach
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label small fw-bold">Jenjang Pendidikan</label>
-                        @foreach(['SMA/SMK', 'Mahasiswa', 'Umum'] as $jen)
+                        @foreach($educationLevels as $jen)
                         <div class="form-check">
-                            <input class="form-check-input" type="radio" name="jenjang" value="{{ $jen }}" id="jen_{{ $jen }}"
-                                {{ request('jenjang') == $jen ? 'checked' : '' }}>
-                            <label class="form-check-label small" for="jen_{{ $jen }}">{{ $jen }}</label>
+                            <input class="form-check-input" type="radio" name="jenjang" value="{{ $jen->nama_jenjang }}" id="jen_{{ $jen->id }}"
+                                {{ request('jenjang') == $jen->nama_jenjang || (string) request('education_level_id') === (string) $jen->id ? 'checked' : '' }}>
+                            <label class="form-check-label small" for="jen_{{ $jen->id }}">{{ $jen->nama_jenjang }}</label>
                         </div>
                         @endforeach
                     </div>
@@ -91,7 +91,7 @@
 
                             <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
                                 <span class="fw-bold text-primary small">
-                                    {{ $comp->biaya == 0 ? 'GRATIS' : 'Rp ' . number_format($comp->biaya, 0, ',', '.') }}
+                                    {{ formatRupiah($comp->biaya_pendaftaran) }}
                                 </span>
                                 <a href="{{ route('lomba.detail', $comp->id) }}" class="btn btn-sm btn-outline-primary">Lihat Detail</a>
                             </div>

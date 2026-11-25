@@ -8,11 +8,27 @@
             <h1 class="h4 mb-1">Pendaftaran Saya</h1>
             <p class="text-body-secondary mb-0">Pantau status kurasi berkas, riwayat tim, dan tagihan pembayaran lomba Anda.</p>
         </div>
-        <a href="{{ url('/explore') }}" class="btn btn-primary btn-sm">
-            <i class="bi bi-search me-1" aria-hidden="true"></i>
-            Cari Lomba Lain
-        </a>
+        <div class="d-flex gap-2">
+            <a href="{{ route('peserta.pembatalan.index') }}" class="btn btn-outline-danger btn-sm">
+                <i class="bi bi-x-circle me-1" aria-hidden="true"></i>
+                Riwayat Pembatalan
+            </a>
+            <a href="{{ url('/explore') }}" class="btn btn-primary btn-sm">
+                <i class="bi bi-search me-1" aria-hidden="true"></i>
+                Cari Lomba Lain
+            </a>
+        </div>
     </div>
+
+    @if ($errors->any())
+        <div class="alert alert-danger mb-3" role="alert">
+            <ul class="mb-0 ps-3">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
     <div class="card shadow-sm">
         <div class="card-header">
@@ -97,12 +113,29 @@
                                         @endif
                                     </td>
                                     <td class="text-end pe-3">
-                                        @if ($reg->payment)
-                                            <a href="{{ route('peserta.invoice.show', $reg->payment->id) }}" class="btn btn-sm btn-outline-primary">
-                                                <i class="bi bi-receipt me-1" aria-hidden="true"></i>
-                                                Lihat Invoice
-                                            </a>
-                                        @endif
+                                        @php
+                                            $hasPendingCancellation = $reg->cancellations->contains('status', 'menunggu');
+                                            $canCancel = ! in_array($reg->status_verifikasi, ['dibatalkan', 'ditolak'], true) && ! $hasPendingCancellation;
+                                        @endphp
+                                        <div class="d-flex justify-content-end gap-1 flex-wrap">
+                                            @if ($reg->payment)
+                                                <a href="{{ route('peserta.invoice.show', $reg->payment->id) }}" class="btn btn-sm btn-outline-primary">
+                                                    <i class="bi bi-receipt me-1" aria-hidden="true"></i>
+                                                    Lihat Invoice
+                                                </a>
+                                            @endif
+                                            @if ($hasPendingCancellation)
+                                                <span class="badge bg-warning text-dark align-self-center">Pembatalan Diproses</span>
+                                            @elseif ($canCancel)
+                                                <button type="button"
+                                                        class="btn btn-sm btn-outline-danger"
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#modalBatal{{ $reg->id }}">
+                                                    <i class="bi bi-x-circle me-1" aria-hidden="true"></i>
+                                                    Ajukan Pembatalan
+                                                </button>
+                                            @endif
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach
@@ -112,4 +145,51 @@
             @endif
         </div>
     </div>
+
+    @foreach ($registrations as $reg)
+        @if (! in_array($reg->status_verifikasi, ['dibatalkan', 'ditolak'], true) && ! $reg->cancellations->contains('status', 'menunggu'))
+            <div class="modal fade"
+                 id="modalBatal{{ $reg->id }}"
+                 tabindex="-1"
+                 aria-labelledby="modalBatalLabel{{ $reg->id }}"
+                 aria-hidden="true">
+                <div class="modal-dialog">
+                    <form method="POST" action="{{ route('peserta.pembatalan.store', $reg->id) }}">
+                        @csrf
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h2 class="modal-title h5" id="modalBatalLabel{{ $reg->id }}">
+                                    Ajukan Pembatalan: {{ $reg->nama_tim }}
+                                </h2>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                            </div>
+                            <div class="modal-body">
+                                <p class="text-body-secondary small">
+                                    Anda akan mengajukan pembatalan pendaftaran untuk lomba
+                                    <strong>{{ $reg->competition?->judul ?? '-' }}</strong>.
+                                </p>
+                                <label for="alasan_batal_{{ $reg->id }}" class="form-label fw-semibold">
+                                    Alasan Pembatalan <span class="text-danger">*</span>
+                                </label>
+                                <textarea id="alasan_batal_{{ $reg->id }}"
+                                          name="alasan"
+                                          rows="4"
+                                          class="form-control"
+                                          minlength="10"
+                                          placeholder="Jelaskan alasan pembatalan pendaftaran minimal 10 karakter..."
+                                          required></textarea>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="bi bi-send me-1" aria-hidden="true"></i>
+                                    Kirim Pengajuan
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        @endif
+    @endforeach
 @endsection

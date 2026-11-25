@@ -23,10 +23,26 @@
 </li>
 
 <li class="nav-item">
+    <a href="{{ url('penyelenggara/jenjang') }}"
+       class="nav-link {{ request()->is('penyelenggara/jenjang*') ? 'active' : '' }}">
+        <i class="nav-icon bi bi-mortarboard" aria-hidden="true"></i>
+        <p>Master Jenjang</p>
+    </a>
+</li>
+
+<li class="nav-item">
     <a href="{{ url('penyelenggara/validasi') }}"
        class="nav-link {{ request()->is('penyelenggara/validasi*') ? 'active' : '' }}">
         <i class="nav-icon bi bi-file-earmark-check" aria-hidden="true"></i>
         <p>Validasi Berkas</p>
+    </a>
+</li>
+
+<li class="nav-item">
+    <a href="{{ url('penyelenggara/pembatalan') }}"
+       class="nav-link {{ request()->is('penyelenggara/pembatalan*') ? 'active' : '' }}">
+        <i class="nav-icon bi bi-x-octagon" aria-hidden="true"></i>
+        <p>Pembatalan Peserta</p>
     </a>
 </li>
 

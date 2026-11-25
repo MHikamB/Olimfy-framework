@@ -2,15 +2,13 @@
 
 namespace App\Models;
 
-use Database\Factories\CompetitionFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Competition extends Model
 {
-    /** @use HasFactory<CompetitionFactory> */
-    use HasFactory;
 
     /**
      * The attributes that are mass assignable.
@@ -19,6 +17,8 @@ class Competition extends Model
      */
     protected $fillable = [
         'organizer_id',
+        'category_id',
+        'education_level_id',
         'judul',
         'kategori',
         'jenjang',
@@ -66,5 +66,15 @@ class Competition extends Model
     public function bookmarkedByUsers()
     {
         return $this->belongsToMany(User::class, 'bookmarks', 'competition_id', 'user_id')->withTimestamps();
+    }
+
+    public function category(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function educationLevel(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(EducationLevel::class);
     }
 }

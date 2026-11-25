@@ -58,41 +58,41 @@
                     </div>
 
                     <div class="col-md-6">
-                        <label for="kategori" class="form-label fw-semibold">
+                        <label for="category_id" class="form-label fw-semibold">
                             Kategori <span class="text-danger">*</span>
                         </label>
-                        <select id="kategori"
-                                name="kategori"
-                                class="form-select @error('kategori') is-invalid @enderror"
+                        <select id="category_id"
+                                name="category_id"
+                                class="form-select @error('category_id') is-invalid @enderror"
                                 required>
-                            <option value="" disabled @selected(old('kategori') === null)>Pilih kategori...</option>
-                            @foreach (['Teknologi', 'Desain', 'Bisnis', 'Sains'] as $kategori)
-                                <option value="{{ $kategori }}" @selected(old('kategori') === $kategori)>
-                                    {{ $kategori }}
+                            <option value="" disabled @selected(old('category_id') === null)>Pilih kategori...</option>
+                            @foreach ($categories as $category)
+                                <option value="{{ $category->id }}" @selected((string) old('category_id') === (string) $category->id)>
+                                    {{ $category->nama_kategori }}
                                 </option>
                             @endforeach
                         </select>
-                        @error('kategori')
+                        @error('category_id')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
 
                     <div class="col-md-6">
-                        <label for="jenjang" class="form-label fw-semibold">
+                        <label for="education_level_id" class="form-label fw-semibold">
                             Jenjang <span class="text-danger">*</span>
                         </label>
-                        <select id="jenjang"
-                                name="jenjang"
-                                class="form-select @error('jenjang') is-invalid @enderror"
+                        <select id="education_level_id"
+                                name="education_level_id"
+                                class="form-select @error('education_level_id') is-invalid @enderror"
                                 required>
-                            <option value="" disabled @selected(old('jenjang') === null)>Pilih jenjang...</option>
-                            @foreach (['Mahasiswa', 'SMA', 'Umum'] as $jenjang)
-                                <option value="{{ $jenjang }}" @selected(old('jenjang') === $jenjang)>
-                                    {{ $jenjang }}
+                            <option value="" disabled @selected(old('education_level_id') === null)>Pilih jenjang...</option>
+                            @foreach ($educationLevels as $level)
+                                <option value="{{ $level->id }}" @selected((string) old('education_level_id') === (string) $level->id)>
+                                    {{ $level->nama_jenjang }}
                                 </option>
                             @endforeach
                         </select>
-                        @error('jenjang')
+                        @error('education_level_id')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>

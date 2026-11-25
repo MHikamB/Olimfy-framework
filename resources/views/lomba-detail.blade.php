@@ -54,7 +54,7 @@
                 <ul class="list-group list-group-flush mb-4">
                     <li class="list-group-item d-flex justify-content-between px-0">
                         <span class="text-muted">Biaya Daftar</span>
-                        <span class="fw-bold text-success">{{ $competition->biaya == 0 ? 'GRATIS' : 'Rp ' . number_format($competition->biaya, 0, ',', '.') }}</span>
+                        <span class="fw-bold text-success">{{ formatRupiah($competition->biaya_pendaftaran) }}</span>
                     </li>
                     <li class="list-group-item d-flex justify-content-between px-0">
                         <span class="text-muted">Kuota Tersisa</span>

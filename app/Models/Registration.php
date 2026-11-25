@@ -94,4 +94,12 @@ class Registration extends Model
     {
         return $this->hasOne(Submission::class);
     }
+
+    /**
+     * Riwayat pengajuan pembatalan untuk pendaftaran ini.
+     */
+    public function cancellations(): HasMany
+    {
+        return $this->hasMany(RegistrationCancellation::class);
+    }
 }

@@ -2,14 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Competition;
+use App\Models\EducationLevel;
 use Illuminate\Http\Request;
 
 class ExploreController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Competition::with('organizer')->where('status', 'Aktif');
+        $query = Competition::with(['organizer', 'category', 'educationLevel'])->where('status', 'Aktif');
 
         if ($request->filled('keyword')) {
             $keyword = $request->keyword;
@@ -23,8 +25,16 @@ class ExploreController extends Controller
             $query->whereIn('kategori', (array) $request->kategori);
         }
 
+        if ($request->filled('category_id')) {
+            $query->whereIn('category_id', (array) $request->category_id);
+        }
+
         if ($request->filled('jenjang')) {
             $query->where('jenjang', $request->jenjang);
+        }
+
+        if ($request->filled('education_level_id')) {
+            $query->where('education_level_id', $request->education_level_id);
         }
 
         if ($request->filled('mode')) {
@@ -44,7 +54,9 @@ class ExploreController extends Controller
         }
 
         $competitions = $query->paginate(9)->withQueryString();
+        $categories = Category::orderBy('nama_kategori')->get();
+        $educationLevels = EducationLevel::orderBy('nama_jenjang')->get();
 
-        return view('explore', compact('competitions'));
+        return view('explore', compact('competitions', 'categories', 'educationLevels'));
     }
 }

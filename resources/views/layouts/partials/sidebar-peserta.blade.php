@@ -7,8 +7,8 @@
 </li>
 
 <li class="nav-item">
-    <a href="{{ url('peserta/lomba') }}"
-       class="nav-link {{ request()->is('peserta/lomba*') ? 'active' : '' }}">
+    <a href="{{ url('explore') }}"
+       class="nav-link {{ request()->is('explore*') ? 'active' : '' }}">
         <i class="nav-icon bi bi-search" aria-hidden="true"></i>
         <p>Jelajah Lomba</p>
     </a>
@@ -19,6 +19,14 @@
        class="nav-link {{ request()->is('peserta/pendaftaran*', 'peserta/daftar*', 'peserta/invoice*') ? 'active' : '' }}">
         <i class="nav-icon bi bi-journal-check" aria-hidden="true"></i>
         <p>Pendaftaran Saya</p>
+    </a>
+</li>
+
+<li class="nav-item">
+    <a href="{{ url('peserta/pembatalan') }}"
+       class="nav-link {{ request()->is('peserta/pembatalan*') ? 'active' : '' }}">
+        <i class="nav-icon bi bi-x-circle" aria-hidden="true"></i>
+        <p>Pengajuan Pembatalan</p>
     </a>
 </li>
 

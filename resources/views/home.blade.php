@@ -70,7 +70,7 @@
                         </div>
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="fw-bold text-success">
-                                {{ $comp->biaya == 0 ? 'GRATIS' : (function_exists('formatRupiah') ? formatRupiah($comp->biaya) : 'Rp ' . number_format($comp->biaya, 0, ',', '.')) }}
+                                {{ formatRupiah($comp->biaya_pendaftaran) }}
                             </span>
                             <a href="{{ route('lomba.detail', $comp->id) }}" class="btn btn-primary btn-sm">Detail</a>
                         </div>

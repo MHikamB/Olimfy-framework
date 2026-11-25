@@ -92,6 +92,10 @@ class CategoryController extends Controller
                 ->with('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh data kompetisi.');
         }
 
+        if ($category->competitions()->exists()) {
+            return back()->with('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh data kompetisi.');
+        }
+
         $category->delete();
 
         return redirect()

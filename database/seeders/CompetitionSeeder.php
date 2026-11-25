@@ -2,7 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
 use App\Models\Competition;
+use App\Models\EducationLevel;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -14,7 +16,6 @@ class CompetitionSeeder extends Seeder
 
         $competitions = [
             [
-                'organizer_id' => $organizer->id,
                 'judul' => 'ITB Hackathon 2026: AI & Smart City',
                 'deskripsi' => 'Kompetisi pengembangan solusi perangkat lunak berbasis Kecerdasan Buatan untuk tata kelola kota cerdas.',
                 'kategori' => 'Teknologi',
@@ -27,7 +28,6 @@ class CompetitionSeeder extends Seeder
                 'status' => 'Aktif',
             ],
             [
-                'organizer_id' => $organizer->id,
                 'judul' => 'National UI/UX Design Challenge 2026',
                 'deskripsi' => 'Tantangan merancang antarmuka aplikasi digital yang inklusif dan ramah pengguna.',
                 'kategori' => 'Desain',
@@ -40,7 +40,6 @@ class CompetitionSeeder extends Seeder
                 'status' => 'Aktif',
             ],
             [
-                'organizer_id' => $organizer->id,
                 'judul' => 'Olimpiade Sains & Matematika Nasional',
                 'deskripsi' => 'Ajang uji kemampuan logika, kalkulus dasar, dan pemecahan masalah sains tingkat nasional.',
                 'kategori' => 'Sains',
@@ -53,7 +52,6 @@ class CompetitionSeeder extends Seeder
                 'status' => 'Aktif',
             ],
             [
-                'organizer_id' => $organizer->id,
                 'judul' => 'Business Case Competition Q4',
                 'deskripsi' => 'Kompetisi studi kasus strategi bisnis nyata bersama perusahaan teknologi terkemuka.',
                 'kategori' => 'Bisnis',
@@ -66,7 +64,6 @@ class CompetitionSeeder extends Seeder
                 'status' => 'Aktif',
             ],
             [
-                'organizer_id' => $organizer->id,
                 'judul' => 'Cyber Security CTF Championship',
                 'deskripsi' => 'Kompetisi Capture The Flag untuk menguji ketangkasan keamanan jaringan dan kriptografi.',
                 'kategori' => 'Teknologi',
@@ -79,7 +76,6 @@ class CompetitionSeeder extends Seeder
                 'status' => 'Aktif',
             ],
             [
-                'organizer_id' => $organizer->id,
                 'judul' => 'Lomba Karya Tulis Ilmiah Nasional',
                 'deskripsi' => 'Wadah gagasan riset inovatif mahasiswa untuk mendukung pembangunan berkelanjutan.',
                 'kategori' => 'Sains',
@@ -94,7 +90,14 @@ class CompetitionSeeder extends Seeder
         ];
 
         foreach ($competitions as $comp) {
-            Competition::create($comp);
+            $category = Category::where('nama_kategori', $comp['kategori'])->first();
+            $level = EducationLevel::where('nama_jenjang', $comp['jenjang'])->first();
+
+            Competition::create(array_merge($comp, [
+                'organizer_id' => $organizer->id,
+                'category_id' => $category?->id,
+                'education_level_id' => $level?->id,
+            ]));
         }
     }
 }

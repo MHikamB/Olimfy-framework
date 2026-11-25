@@ -14,7 +14,7 @@ class ParticipantDashboardController extends Controller
         $user = User::findOrFail(Auth::id());
         $profile = $user->pesertaProfile;
 
-        $totalRegistrations = DB::table('registrations')->where('user_id', $user->id)->count();
+        $totalRegistrations = DB::table('registrations')->where('peserta_id', $user->id)->count();
         $totalBookmarks = $user->bookmarkedCompetitions()->count();
         $notifications = $user->notifications()->latest()->take(5)->get();
 

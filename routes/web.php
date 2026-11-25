@@ -2,9 +2,11 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookmarkController;
+use App\Http\Controllers\CancellationController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CompetitionController;
 use App\Http\Controllers\CompetitionDetailController;
+use App\Http\Controllers\EducationLevelController;
 use App\Http\Controllers\ExploreController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrganizerDashboardController;
@@ -17,9 +19,15 @@ use App\Http\Controllers\SubmissionController;
 use App\Http\Controllers\VerificationController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+/*
+|--------------------------------------------------------------------------
+| Area Publik
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/explore', [ExploreController::class, 'index'])->name('explore');
+Route::get('/lomba/{id}', [CompetitionDetailController::class, 'show'])->name('lomba.detail');
 
 /*
 |--------------------------------------------------------------------------
@@ -50,10 +58,15 @@ Route::middleware(['auth', 'role:penyelenggara'])
             ->except(['show'])
             ->parameters(['lomba' => 'id']);
 
-        // Master Kategori Lomba
+        // Master Kategori Lomba (M1)
         Route::resource('kategori', CategoryController::class)
             ->except(['show'])
             ->parameters(['kategori' => 'id']);
+
+        // Master Jenjang Pendidikan (M2 - Hikam UAS Step 3)
+        Route::resource('jenjang', EducationLevelController::class)
+            ->except(['show'])
+            ->parameters(['jenjang' => 'id']);
 
         // Validasi berkas pendaftaran tim
         Route::get('/validasi', [VerificationController::class, 'index'])->name('validasi.index');
@@ -63,6 +76,10 @@ Route::middleware(['auth', 'role:penyelenggara'])
         Route::get('/submission', [SubmissionController::class, 'organizerIndex'])->name('submission.index');
         Route::patch('/submission/{id}/nilai', [SubmissionController::class, 'grade'])->name('submission.grade');
         Route::get('/laporan', [ReportController::class, 'index'])->name('laporan.index');
+
+        // Manajemen Pengajuan Pembatalan (T5 - Hikam UAS Step 3)
+        Route::get('/pembatalan', [CancellationController::class, 'organizerIndex'])->name('pembatalan.index');
+        Route::patch('/pembatalan/{id}', [CancellationController::class, 'process'])->name('pembatalan.process');
     });
 
 /*
@@ -75,7 +92,7 @@ Route::middleware(['auth', 'role:peserta'])
     ->prefix('peserta')
     ->name('peserta.')
     ->group(function () {
-        Route::view('/dashboard', 'peserta.dashboard')->name('dashboard');
+        Route::get('/dashboard', [ParticipantDashboardController::class, 'index'])->name('dashboard');
 
         // Pendaftaran Tim & Pembayaran (Ashar)
         Route::get('/daftar/{competition_id}', [RegistrationController::class, 'create'])->name('daftar.create');
@@ -88,17 +105,19 @@ Route::middleware(['auth', 'role:peserta'])
         Route::get('/submission', [SubmissionController::class, 'index'])->name('submission.index');
         Route::get('/submission/{registration_id}', [SubmissionController::class, 'create'])->name('submission.create');
         Route::post('/submission/{registration_id}', [SubmissionController::class, 'store'])->name('submission.store');
+
+        // Pengajuan Pembatalan Pendaftaran (T5 - Hikam UAS Step 3)
+        Route::get('/pembatalan', [CancellationController::class, 'index'])->name('pembatalan.index');
+        Route::post('/pembatalan/{registration_id}', [CancellationController::class, 'store'])->name('pembatalan.store');
+
+        // Profil Peserta
+        Route::get('/profil', [ProfileController::class, 'edit'])->name('profil.edit');
+        Route::put('/profil', [ProfileController::class, 'update'])->name('profil.update');
     });
 
-// ZONA 3: HIKAM (Publik & Profil Peserta)
-Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/explore', [ExploreController::class, 'index'])->name('explore');
-Route::get('/lomba/{id}', [CompetitionDetailController::class, 'show'])->name('lomba.detail');
-
-Route::middleware(['auth'])->prefix('peserta')->group(function () {
-    Route::get('/dashboard', [ParticipantDashboardController::class, 'index'])->name('peserta.dashboard');
-    Route::get('/bookmarks', [BookmarkController::class, 'index'])->name('bookmarks.index');
-    Route::post('/bookmarks/{id}/toggle', [BookmarkController::class, 'toggle'])->name('bookmarks.toggle');
-    Route::get('/profil', [ProfileController::class, 'edit'])->name('peserta.profil.edit');
-    Route::put('/profil', [ProfileController::class, 'update'])->name('peserta.profil.update');
-});
+Route::middleware(['auth', 'role:peserta'])
+    ->prefix('peserta')
+    ->group(function () {
+        Route::get('/bookmarks', [BookmarkController::class, 'index'])->name('bookmarks.index');
+        Route::post('/bookmarks/{id}/toggle', [BookmarkController::class, 'toggle'])->name('bookmarks.toggle');
+    });

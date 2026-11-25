@@ -20,7 +20,7 @@ class RegistrationController extends Controller
      */
     public function index(): View
     {
-        $registrations = Registration::with(['competition', 'payment', 'members', 'documents'])
+        $registrations = Registration::with(['competition', 'payment', 'members', 'documents', 'cancellations'])
             ->where('peserta_id', Auth::id())
             ->latest()
             ->get();

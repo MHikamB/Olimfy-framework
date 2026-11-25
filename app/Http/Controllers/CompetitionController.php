@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\StoreCompetitionRequest;
+use App\Models\Category;
 use App\Models\Competition;
+use App\Models\EducationLevel;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -21,11 +24,13 @@ class CompetitionController extends Controller
         $search = trim((string) $request->query('q', ''));
 
         $competitions = Competition::query()
-            ->where('organizer_id', auth()->id())
+            ->with(['category', 'educationLevel'])
+            ->where('organizer_id', Auth::id())
             ->when($search !== '', function (Builder $query) use ($search): void {
                 $query->where(function (Builder $query) use ($search): void {
                     $query->where('judul', 'like', "%{$search}%")
-                        ->orWhere('kategori', 'like', "%{$search}%");
+                        ->orWhere('kategori', 'like', "%{$search}%")
+                        ->orWhere('jenjang', 'like', "%{$search}%");
                 });
             })
             ->latest()
@@ -40,7 +45,10 @@ class CompetitionController extends Controller
      */
     public function create(): View
     {
-        return view('penyelenggara.lomba-buat');
+        $categories = Category::orderBy('nama_kategori')->get();
+        $educationLevels = EducationLevel::orderBy('nama_jenjang')->get();
+
+        return view('penyelenggara.lomba-buat', compact('categories', 'educationLevels'));
     }
 
     /**
@@ -48,10 +56,10 @@ class CompetitionController extends Controller
      */
     public function store(StoreCompetitionRequest $request): RedirectResponse
     {
-        $data = $request->validated();
+        $data = $this->syncMasterRelations($request->validated());
         unset($data['poster']);
 
-        $data['organizer_id'] = auth()->id();
+        $data['organizer_id'] = Auth::id();
 
         if ($request->hasFile('poster')) {
             $data['poster_path'] = $this->storePoster($request->file('poster'));
@@ -70,8 +78,10 @@ class CompetitionController extends Controller
     public function edit(int $id): View
     {
         $competition = $this->findOwnedCompetition($id);
+        $categories = Category::orderBy('nama_kategori')->get();
+        $educationLevels = EducationLevel::orderBy('nama_jenjang')->get();
 
-        return view('penyelenggara.competitions.edit', compact('competition'));
+        return view('penyelenggara.competitions.edit', compact('competition', 'categories', 'educationLevels'));
     }
 
     /**
@@ -81,7 +91,7 @@ class CompetitionController extends Controller
     {
         $competition = $this->findOwnedCompetition($id);
 
-        $data = $request->validated();
+        $data = $this->syncMasterRelations($request->validated());
         unset($data['poster']);
 
         if ($request->hasFile('poster')) {
@@ -122,7 +132,40 @@ class CompetitionController extends Controller
      */
     private function findOwnedCompetition(int $id): Competition
     {
-        return Competition::where('organizer_id', auth()->id())->findOrFail($id);
+        return Competition::where('organizer_id', Auth::id())->findOrFail($id);
+    }
+
+    /**
+     * Sinkronkan relasi category_id & education_level_id dengan kolom string kategori & jenjang.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    private function syncMasterRelations(array $data): array
+    {
+        if (! empty($data['category_id'])) {
+            $category = Category::find($data['category_id']);
+            if ($category) {
+                $data['kategori'] = $category->nama_kategori;
+            }
+        } elseif (! empty($data['kategori'])) {
+            $category = Category::where('nama_kategori', $data['kategori'])->first();
+            $data['category_id'] = $category?->id;
+        }
+
+        if (! empty($data['education_level_id'])) {
+            $level = EducationLevel::find($data['education_level_id']);
+            if ($level) {
+                $data['jenjang'] = $level->nama_jenjang;
+            }
+        } elseif (! empty($data['jenjang'])) {
+            $level = EducationLevel::where('nama_jenjang', $data['jenjang'])
+                ->orWhere('kode', $data['jenjang'])
+                ->first();
+            $data['education_level_id'] = $level?->id;
+        }
+
+        return $data;
     }
 
     /**
