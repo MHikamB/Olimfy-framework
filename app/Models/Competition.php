@@ -2,14 +2,12 @@
 
 namespace App\Models;
 
-
-
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Competition extends Model
 {
-
     /**
      * The attributes that are mass assignable.
      *
@@ -68,12 +66,12 @@ class Competition extends Model
         return $this->belongsToMany(User::class, 'bookmarks', 'competition_id', 'user_id')->withTimestamps();
     }
 
-    public function category(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
-    public function educationLevel(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function educationLevel(): BelongsTo
     {
         return $this->belongsTo(EducationLevel::class);
     }

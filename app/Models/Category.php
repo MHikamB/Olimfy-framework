@@ -21,8 +21,6 @@ class Category extends Model
 
     /**
      * Kompetisi yang memakai kategori ini.
-     *
-     * Relasi memakai kolom `category_id` yang akan ditambahkan pada Step 3.
      */
     public function competitions(): HasMany
     {

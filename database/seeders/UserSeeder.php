@@ -42,26 +42,58 @@ class UserSeeder extends Seeder
             ],
         );
 
-        // 2. Akun Peserta
-        $peserta = User::updateOrCreate(
-            ['email' => 'rayhan.pratama@example.com'],
+        // 2. Akun Peserta Utama & Demo
+        $pesertaAccounts = [
             [
+                'email' => 'rayhan.pratama@example.com',
                 'name' => 'Muhammad Rayhan Pratama',
-                'password' => Hash::make('password123'),
-                'role' => $rolePeserta->nama_role,
-                'role_id' => $rolePeserta->id,
+                'profile' => [
+                    'nim_nisn' => '13522001',
+                    'institusi' => 'Institut Teknologi Bandung',
+                    'jenjang' => 'Mahasiswa',
+                    'jurusan' => 'Teknik Informatika',
+                    'no_hp' => '081234567890',
+                ],
             ],
-        );
-
-        PesertaProfile::updateOrCreate(
-            ['user_id' => $peserta->id],
             [
-                'nim_nisn' => '13522001',
-                'institusi' => 'Institut Teknologi Bandung',
-                'jenjang' => 'Mahasiswa',
-                'jurusan' => 'Teknik Informatika',
-                'no_hp' => '081234567890',
+                'email' => 'budi.santoso@example.com',
+                'name' => 'Budi Santoso',
+                'profile' => [
+                    'nim_nisn' => '2401928374',
+                    'institusi' => 'Universitas Airlangga',
+                    'jenjang' => 'Mahasiswa',
+                    'jurusan' => 'Sistem Informasi',
+                    'no_hp' => '081345678901',
+                ],
             ],
-        );
+            [
+                'email' => 'siti.aisyah@example.com',
+                'name' => 'Siti Aisyah',
+                'profile' => [
+                    'nim_nisn' => '0084719283',
+                    'institusi' => 'SMA Negeri 1 Surabaya',
+                    'jenjang' => 'SMA/SMK',
+                    'jurusan' => 'MIPA',
+                    'no_hp' => '081456789012',
+                ],
+            ],
+        ];
+
+        foreach ($pesertaAccounts as $item) {
+            $peserta = User::updateOrCreate(
+                ['email' => $item['email']],
+                [
+                    'name' => $item['name'],
+                    'password' => Hash::make('password123'),
+                    'role' => $rolePeserta->nama_role,
+                    'role_id' => $rolePeserta->id,
+                ],
+            );
+
+            PesertaProfile::updateOrCreate(
+                ['user_id' => $peserta->id],
+                $item['profile'],
+            );
+        }
     }
 }

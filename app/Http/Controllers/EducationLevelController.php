@@ -4,20 +4,25 @@ namespace App\Http\Controllers;
 
 use App\Models\Competition;
 use App\Models\EducationLevel;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class EducationLevelController extends Controller
 {
-    public function index(Request $request)
+    /**
+     * Tampilkan daftar jenjang pendidikan dengan pencarian dan pagination.
+     */
+    public function index(Request $request): View
     {
         $query = EducationLevel::withCount('competitions');
 
         if ($request->filled('keyword')) {
-            $keyword = trim((string) $request->keyword);
-            $query->where(function ($q) use ($keyword) {
-                $q->where('nama_jenjang', 'like', "%{$keyword}%")
-                    ->orWhere('kode', 'like', "%{$keyword}%")
-                    ->orWhere('keterangan', 'like', "%{$keyword}%");
+            $like = '%'.mb_strtolower(trim((string) $request->keyword)).'%';
+            $query->where(function ($q) use ($like) {
+                $q->whereRaw('LOWER(nama_jenjang) LIKE ?', [$like])
+                    ->orWhereRaw('LOWER(kode) LIKE ?', [$like])
+                    ->orWhereRaw("LOWER(COALESCE(keterangan, '')) LIKE ?", [$like]);
             });
         }
 
@@ -26,12 +31,18 @@ class EducationLevelController extends Controller
         return view('penyelenggara.education-levels.index', compact('educationLevels'));
     }
 
-    public function create()
+    /**
+     * Tampilkan formulir tambah jenjang pendidikan.
+     */
+    public function create(): View
     {
         return view('penyelenggara.education-levels.create');
     }
 
-    public function store(Request $request)
+    /**
+     * Simpan data jenjang pendidikan baru.
+     */
+    public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'nama_jenjang' => 'required|string|max:100|unique:education_levels,nama_jenjang',
@@ -53,19 +64,26 @@ class EducationLevelController extends Controller
             ->with('success', 'Data jenjang pendidikan berhasil ditambahkan.');
     }
 
-    public function edit(int|string $id)
+    /**
+     * Tampilkan formulir edit jenjang pendidikan.
+     */
+    public function edit(int|string $id): View
     {
         $educationLevel = EducationLevel::findOrFail($id);
+
         return view('penyelenggara.education-levels.edit', compact('educationLevel'));
     }
 
-    public function update(Request $request, int|string $id)
+    /**
+     * Perbarui data jenjang pendidikan dan sinkronkan label jenjang pada kompetisi terkait.
+     */
+    public function update(Request $request, int|string $id): RedirectResponse
     {
         $educationLevel = EducationLevel::findOrFail($id);
 
         $validated = $request->validate([
-            'nama_jenjang' => 'required|string|max:100|unique:education_levels,nama_jenjang,' . $educationLevel->id,
-            'kode' => 'required|string|max:20|unique:education_levels,kode,' . $educationLevel->id,
+            'nama_jenjang' => 'required|string|max:100|unique:education_levels,nama_jenjang,'.$educationLevel->id,
+            'kode' => 'required|string|max:20|unique:education_levels,kode,'.$educationLevel->id,
             'keterangan' => 'nullable|string|max:255',
         ], [
             'nama_jenjang.required' => 'Nama jenjang pendidikan wajib diisi.',
@@ -79,11 +97,17 @@ class EducationLevelController extends Controller
 
         $educationLevel->update($validated);
 
+        Competition::where('education_level_id', $educationLevel->id)
+            ->update(['jenjang' => $educationLevel->nama_jenjang]);
+
         return redirect()->route('penyelenggara.jenjang.index')
             ->with('success', 'Data jenjang pendidikan berhasil diperbarui.');
     }
 
-    public function destroy(int|string $id)
+    /**
+     * Hapus jenjang pendidikan jika belum dipakai oleh kompetisi.
+     */
+    public function destroy(int|string $id): RedirectResponse
     {
         $educationLevel = EducationLevel::findOrFail($id);
 

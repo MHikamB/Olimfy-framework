@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\StoreCompetitionRequest;
 use App\Models\Category;
 use App\Models\Competition;
@@ -11,6 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\View\View;
 
@@ -27,10 +27,11 @@ class CompetitionController extends Controller
             ->with(['category', 'educationLevel'])
             ->where('organizer_id', Auth::id())
             ->when($search !== '', function (Builder $query) use ($search): void {
-                $query->where(function (Builder $query) use ($search): void {
-                    $query->where('judul', 'like', "%{$search}%")
-                        ->orWhere('kategori', 'like', "%{$search}%")
-                        ->orWhere('jenjang', 'like', "%{$search}%");
+                $like = '%'.mb_strtolower($search).'%';
+                $query->where(function (Builder $query) use ($like): void {
+                    $query->whereRaw('LOWER(judul) LIKE ?', [$like])
+                        ->orWhereRaw('LOWER(kategori) LIKE ?', [$like])
+                        ->orWhereRaw('LOWER(jenjang) LIKE ?', [$like]);
                 });
             })
             ->latest()

@@ -118,7 +118,7 @@
         </div>
         <div class="card-body">
             <div class="row g-3">
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <label for="biaya_pendaftaran" class="form-label fw-semibold">
                         Biaya Pendaftaran (Rp) <span class="text-danger">*</span>
                     </label>
@@ -136,7 +136,7 @@
                     @enderror
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <label for="kuota" class="form-label fw-semibold">
                         Kuota Tim <span class="text-danger">*</span>
                     </label>
@@ -153,7 +153,7 @@
                     @enderror
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <label for="deadline_pendaftaran" class="form-label fw-semibold">
                         Batas Pendaftaran <span class="text-danger">*</span>
                     </label>
@@ -162,9 +162,28 @@
                            name="deadline_pendaftaran"
                            class="form-control @error('deadline_pendaftaran') is-invalid @enderror"
                            value="{{ old('deadline_pendaftaran', $competition?->deadline_pendaftaran?->format('Y-m-d')) }}"
-                           min="{{ now()->addDay()->format('Y-m-d') }}"
+                           @if (! $competition) min="{{ now()->addDay()->format('Y-m-d') }}" @endif
                            required>
                     @error('deadline_pendaftaran')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="col-md-6">
+                    <label for="status" class="form-label fw-semibold">
+                        Status Lomba <span class="text-danger">*</span>
+                    </label>
+                    <select id="status"
+                            name="status"
+                            class="form-select @error('status') is-invalid @enderror"
+                            required>
+                        @foreach (['Aktif', 'Tutup'] as $st)
+                            <option value="{{ $st }}" @selected(old('status', $competition?->status ?? 'Aktif') === $st)>
+                                {{ $st }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('status')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>

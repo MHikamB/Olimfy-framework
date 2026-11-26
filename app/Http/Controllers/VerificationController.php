@@ -48,6 +48,12 @@ class VerificationController extends Controller
             })
             ->findOrFail($id);
 
+        if ($registration->status_verifikasi === 'dibatalkan') {
+            return redirect()
+                ->route('penyelenggara.validasi.index')
+                ->with('error', 'Pendaftaran yang sudah dibatalkan tidak dapat diverifikasi ulang.');
+        }
+
         DB::transaction(function () use ($registration, $validated): void {
             $statusLama = $registration->status_verifikasi;
             $statusBaru = $validated['status_verifikasi'];
@@ -59,10 +65,12 @@ class VerificationController extends Controller
                 'verified_at' => now(),
             ]);
 
-            if ($statusLama !== 'ditolak' && $statusBaru === 'ditolak') {
+            if (! in_array($statusLama, ['ditolak', 'dibatalkan'], true) && $statusBaru === 'ditolak') {
                 $registration->competition()
                     ->where('kuota_terisi', '>', 0)
                     ->decrement('kuota_terisi');
+            } elseif ($statusLama === 'ditolak' && $statusBaru === 'diterima') {
+                $registration->competition()->increment('kuota_terisi');
             }
 
             $this->notifyHasilVerifikasi($registration, $statusBaru, $validated['catatan_kurasi'] ?? null);

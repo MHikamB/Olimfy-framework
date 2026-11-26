@@ -20,13 +20,14 @@ class ReportController extends Controller
 
         $competitionQuery = DB::table('competitions')
             ->join('users', 'competitions.organizer_id', '=', 'users.id')
+            ->leftJoin('categories', 'competitions.category_id', '=', 'categories.id')
             ->leftJoin('registrations', 'competitions.id', '=', 'registrations.competition_id')
             ->leftJoin('payments', 'registrations.id', '=', 'payments.registration_id')
             ->leftJoin('submissions', 'registrations.id', '=', 'submissions.registration_id')
             ->where('competitions.organizer_id', $organizerId);
 
         if (! empty($selectedKategori)) {
-            $competitionQuery->where('competitions.kategori', $selectedKategori);
+            $competitionQuery->whereRaw('COALESCE(categories.nama_kategori, competitions.kategori) = ?', [$selectedKategori]);
         }
 
         if (! empty($selectedStatus)) {
@@ -37,7 +38,7 @@ class ReportController extends Controller
             ->select(
                 'competitions.id',
                 'competitions.judul',
-                'competitions.kategori',
+                DB::raw('COALESCE(categories.nama_kategori, competitions.kategori) as kategori'),
                 'competitions.jenjang',
                 'competitions.status',
                 'competitions.kuota',
@@ -52,6 +53,7 @@ class ReportController extends Controller
             ->groupBy(
                 'competitions.id',
                 'competitions.judul',
+                'categories.nama_kategori',
                 'competitions.kategori',
                 'competitions.jenjang',
                 'competitions.status',
@@ -63,14 +65,15 @@ class ReportController extends Controller
             ->get();
 
         $categoryReports = DB::table('competitions')
+            ->leftJoin('categories', 'competitions.category_id', '=', 'categories.id')
             ->leftJoin('registrations', 'competitions.id', '=', 'registrations.competition_id')
             ->leftJoin('payments', 'registrations.id', '=', 'payments.registration_id')
             ->where('competitions.organizer_id', $organizerId)
-            ->select('competitions.kategori')
+            ->select(DB::raw('COALESCE(categories.nama_kategori, competitions.kategori) as kategori'))
             ->selectRaw('COUNT(DISTINCT competitions.id) as jumlah_lomba')
             ->selectRaw('COUNT(DISTINCT registrations.id) as total_pendaftar')
             ->selectRaw("COALESCE(SUM(CASE WHEN payments.status_pembayaran = 'lunas' THEN payments.nominal ELSE 0 END), 0) as total_pendapatan")
-            ->groupBy('competitions.kategori')
+            ->groupBy('categories.nama_kategori', 'competitions.kategori')
             ->orderByDesc('total_pendapatan')
             ->get();
 
@@ -82,8 +85,9 @@ class ReportController extends Controller
         ];
 
         $kategoriList = DB::table('competitions')
-            ->where('organizer_id', $organizerId)
-            ->distinct()
+            ->leftJoin('categories', 'competitions.category_id', '=', 'categories.id')
+            ->where('competitions.organizer_id', $organizerId)
+            ->selectRaw('DISTINCT COALESCE(categories.nama_kategori, competitions.kategori) as kategori')
             ->orderBy('kategori')
             ->pluck('kategori');
 

@@ -1,4 +1,4 @@
-# OLIMFY — Platform Terpadu Publikasi & Manajemen Kompetisi
+# OLIMFY - Platform Terpadu Publikasi & Manajemen Kompetisi
 
 Proyek UAS Praktikum **Pengembangan Perangkat Lunak Web (Framework) Ganjil 2026/2027** berbasis **Laravel** dan **PostgreSQL**.
 
@@ -33,6 +33,7 @@ erDiagram
     REGISTRATIONS ||--|| PAYMENTS : "ditagih via"
     REGISTRATIONS ||--o| SUBMISSIONS : "mengumpulkan"
     REGISTRATIONS ||--o{ REGISTRATION_CANCELLATIONS : "mengajukan batal"
+    COMPETITIONS ||--o{ REGISTRATION_CANCELLATIONS : "terkait lomba"
     USERS ||--o{ BOOKMARKS : "menyimpan"
     COMPETITIONS ||--o{ BOOKMARKS : "disimpan"
     USERS ||--o{ NOTIFICATIONS : "menerima"
@@ -49,6 +50,25 @@ erDiagram
         string email UK
         string password
         string role
+    }
+    ORGANIZER_PROFILES {
+        bigint id PK
+        bigint user_id FK
+        string nama_organisasi
+        string kategori_instansi
+        string nama_pic
+        string kontak_pic
+        string no_rekening
+        string nama_bank
+    }
+    PESERTA_PROFILES {
+        bigint id PK
+        bigint user_id FK
+        string nim_nisn
+        string institusi
+        string jenjang
+        string jurusan
+        string no_hp
     }
     CATEGORIES {
         bigint id PK
@@ -69,6 +89,8 @@ erDiagram
         bigint category_id FK
         bigint education_level_id FK
         string judul
+        string kategori
+        string jenjang
         string mode_pelaksanaan
         int biaya_pendaftaran
         int kuota
@@ -85,12 +107,27 @@ erDiagram
         bigint verified_by FK
         timestamp verified_at
     }
+    REGISTRATION_MEMBERS {
+        bigint id PK
+        bigint registration_id FK
+        string nama_lengkap
+        string peran
+        string email
+        string no_hp
+    }
+    REGISTRATION_DOCUMENTS {
+        bigint id PK
+        bigint registration_id FK
+        string jenis_dokumen
+        string file_path
+    }
     PAYMENTS {
         bigint id PK
         bigint registration_id FK
         bigint paid_by FK
         string kode_invoice UK
         int nominal
+        string metode_pembayaran
         string status_pembayaran
         timestamp waktu_bayar
     }
@@ -115,6 +152,19 @@ erDiagram
         string status
         bigint processed_by FK
         timestamp processed_at
+    }
+    BOOKMARKS {
+        bigint id PK
+        bigint user_id FK
+        bigint competition_id FK
+    }
+    NOTIFICATIONS {
+        bigint id PK
+        bigint user_id FK
+        string judul
+        text pesan
+        string tipe
+        boolean is_read
     }
 ```
 
@@ -141,25 +191,25 @@ Keterangan: **C** = Create, **R** = Read, **U** = Update, **D** = Delete, **-** 
 ## 📚 Daftar Data Master & Transaksi
 
 ### Tiga Data Master
-1. **M1 — Kategori Lomba (`categories`)**: Referensi bidang lomba (Teknologi, Desain, Bisnis, Sains). Mendukung CRUD penuh, pencarian, pagination, dan pencegahan hapus bila masih digunakan oleh kompetisi.
-2. **M2 — Jenjang Pendidikan (`education_levels`)**: Referensi jenjang sasaran peserta (SMA/SMK, Mahasiswa, Umum, SMP/MTs). Mendukung CRUD penuh, pencarian, pagination, dan pencegahan hapus bila masih dipakai oleh kompetisi.
-3. **M3 — Kompetisi / Lomba (`competitions`)**: Data kompetisi yang berelasi ke M1 (`category_id`), M2 (`education_level_id`), dan penyelenggara (`organizer_id`). Mendukung CRUD penuh, pencarian, pagination, dan pencegahan hapus bila sudah memiliki transaksi pendaftaran.
+1. **M1: Kategori Lomba (`categories`)**: Referensi bidang lomba (Teknologi, Desain, Bisnis, Sains). Mendukung CRUD penuh, pencarian, pagination, dan pencegahan hapus bila masih digunakan oleh kompetisi.
+2. **M2: Jenjang Pendidikan (`education_levels`)**: Referensi jenjang sasaran peserta (SMA/SMK, Mahasiswa, Umum, SMP/MTs). Mendukung CRUD penuh, pencarian, pagination, dan pencegahan hapus bila masih dipakai oleh kompetisi.
+3. **M3: Kompetisi / Lomba (`competitions`)**: Data kompetisi yang berelasi ke M1 (`category_id`), M2 (`education_level_id`), dan penyelenggara (`organizer_id`). Mendukung CRUD penuh, pencarian, pagination, dan pencegahan hapus bila sudah memiliki transaksi pendaftaran.
 
 ### Lima Transaksi Berbeda
-1. **T1 — Pendaftaran Tim Kompetisi (`registrations` + `registration_members` + `registration_documents`)**: Transaksi **Header-Detail** yang disimpan dalam `DB::transaction()` (1 pendaftaran tim memuat data ketua, anggota opsional, unggahan KTM/proposal, serta otomatis menerbitkan tagihan awal dan **menambah `kuota_terisi`** pada M3).
-2. **T2 — Verifikasi & Kurasi Berkas**: Alur 2 role (*peserta* mendaftar $\rightarrow$ *penyelenggara* menyetujui/menolak). Mencatat pelaku (`verified_by`) dan waktu (`verified_at`); bila ditolak, otomatis **mengembalikan `kuota_terisi`** dan mengirim notifikasi ke peserta.
-3. **T3 — Pembayaran Tagihan Invoice (`payments`)**: Konfirmasi pelunasan tagihan pendaftaran dengan pencatatan pelaku (`paid_by`), waktu bayar (`waktu_bayar`), serta pengiriman notifikasi pembayaran lunas.
-4. **T4 — Pengumpulan & Penilaian Karya (`submissions`)**: Alur 2 role (*peserta* berstatus lolos & lunas mengunggah karya $\rightarrow$ *penyelenggara* memberi nilai `0-100`, status `dinilai`/`finalis`, dan catatan juri). Mencatat `submitted_by`, `submitted_at`, `graded_by`, `graded_at`, serta mengirim notifikasi hasil penilaian.
-5. **T5 — Pengajuan Pembatalan Pendaftaran (`registration_cancellations`)**: Alur 2 role (*peserta* mengajukan pembatalan beserta alasan $\rightarrow$ *penyelenggara* menyetujui/menolak). Bila disetujui, status registrasi berubah menjadi `dibatalkan`, **`kuota_terisi` pada M3 berkurang**, dan notifikasi dikirim ke peserta.
+1. **T1: Pendaftaran Tim Kompetisi (`registrations` + `registration_members` + `registration_documents`)**: Transaksi **Header-Detail** yang disimpan dalam `DB::transaction()` (1 pendaftaran tim memuat data ketua, anggota opsional, unggahan KTM/proposal, serta otomatis menerbitkan tagihan awal dan **menambah `kuota_terisi`** pada M3).
+2. **T2: Verifikasi & Kurasi Berkas**: Alur 2 role (*peserta* mendaftar -> *penyelenggara* menyetujui/menolak). Mencatat pelaku (`verified_by`) dan waktu (`verified_at`); bila ditolak, otomatis **mengembalikan `kuota_terisi`** dan mengirim notifikasi ke peserta.
+3. **T3: Pembayaran Tagihan Invoice (`payments`)**: Konfirmasi pelunasan tagihan pendaftaran dengan pencatatan pelaku (`paid_by`), waktu bayar (`waktu_bayar`), serta pengiriman notifikasi pembayaran lunas.
+4. **T4: Pengumpulan & Penilaian Karya (`submissions`)**: Alur 2 role (*peserta* berstatus lolos & lunas mengunggah karya -> *penyelenggara* memberi nilai `0-100`, status `dinilai`/`finalis`, dan catatan juri). Mencatat `submitted_by`, `submitted_at`, `graded_by`, `graded_at`, serta mengirim notifikasi hasil penilaian.
+5. **T5: Pengajuan Pembatalan Pendaftaran (`registration_cancellations`)**: Alur 2 role (*peserta* mengajukan pembatalan beserta alasan -> *penyelenggara* menyetujui/menolak). Bila disetujui, status registrasi berubah menjadi `dibatalkan`, **`kuota_terisi` pada M3 berkurang**, dan notifikasi dikirim ke peserta.
 
 ### Laporan Rekapitulasi (Query Builder)
-* **`ReportController@index`** (`/penyelenggara/laporan`): Dibangun menggunakan `DB::table('competitions')` dengan `join`, `leftJoin`, `groupBy`, dan agregasi SQL (`COUNT`, `SUM`, `AVG`) untuk menampilkan rekap total pendaftar, jumlah lolos, jumlah ditolak, total pendapatan lunas, dan rata-rata skor karya per kompetisi serta per kategori.
+* **`ReportController@index`** (`/penyelenggara/laporan`): Dibangun menggunakan `DB::table('competitions')` dengan `join`, `leftJoin` (`categories`, `registrations`, `payments`, `submissions`), `groupBy`, dan agregasi SQL (`COUNT`, `SUM`, `AVG`) untuk menampilkan rekap total pendaftar, jumlah lolos, jumlah ditolak, total pendapatan lunas, dan rata-rata skor karya per kompetisi serta per kategori.
 
 ---
 
 ## 💻 Cara Instalasi & Menjalankan Aplikasi
 
-### Opsi 1: Lokal (PHP 8.3+ & PostgreSQL)
+### Opsi 1: Lokal (PHP 8.4+ & PostgreSQL)
 
 1. **Clone repository dan masuk ke direktori proyek:**
    ```bash
@@ -207,20 +257,25 @@ Keterangan: **C** = Create, **R** = Read, **U** = Update, **D** = Delete, **-** 
 
 ---
 
-### Opsi 2: Menggunakan Docker (Opsional)
+### Opsi 2: Menggunakan Docker (Opsional: Nginx + PHP-FPM + PostgreSQL)
 
-1. **Jalankan container aplikasi & PostgreSQL:**
+1. **Bangun dan jalankan seluruh container (`app`, `web`, `db`):**
    ```bash
    docker compose up -d --build
    ```
-2. **Jalankan migrasi, seeder, dan storage link di dalam container:**
+2. **Siapkan environment, dependensi, migrasi, seeder, dan storage link di dalam container `app`:**
    ```bash
    docker compose exec app cp .env.example .env
+   docker compose exec app composer install
+   docker compose exec app chmod -R 777 storage bootstrap/cache
+   ```
+   Pastikan `DB_HOST=db` dan `DB_PASSWORD=secret` pada `.env`, lalu jalankan:
+   ```bash
    docker compose exec app php artisan key:generate
    docker compose exec app php artisan migrate:fresh --seed
    docker compose exec app php artisan storage:link
    ```
-3. Akses aplikasi melalui `http://localhost:8000`.
+3. Akses aplikasi melalui `http://localhost:8080` (database PostgreSQL dapat diakses dari host melalui port `5433`).
 
 ---
 
@@ -230,3 +285,5 @@ Keterangan: **C** = Create, **R** = Read, **U** = Update, **D** = Delete, **-** 
 | :--- | :--- | :--- | :--- |
 | **Penyelenggara (Role 1)** | ITB STEI Panitia Informatika | `panitia@stei.itb.ac.id` | `password123` |
 | **Peserta (Role 2)** | Muhammad Rayhan Pratama | `rayhan.pratama@example.com` | `password123` |
+| **Peserta (Role 2)** | Budi Santoso | `budi.santoso@example.com` | `password123` |
+| **Peserta (Role 2)** | Siti Aisyah | `siti.aisyah@example.com` | `password123` |

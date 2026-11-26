@@ -14,10 +14,10 @@ class ExploreController extends Controller
         $query = Competition::with(['organizer', 'category', 'educationLevel'])->where('status', 'Aktif');
 
         if ($request->filled('keyword')) {
-            $keyword = $request->keyword;
-            $query->where(function ($q) use ($keyword) {
-                $q->where('judul', 'like', "%{$keyword}%")
-                    ->orWhere('deskripsi', 'like', "%{$keyword}%");
+            $like = '%'.mb_strtolower(trim((string) $request->keyword)).'%';
+            $query->where(function ($q) use ($like) {
+                $q->whereRaw('LOWER(judul) LIKE ?', [$like])
+                    ->orWhereRaw("LOWER(COALESCE(deskripsi, '')) LIKE ?", [$like]);
             });
         }
 

@@ -129,14 +129,20 @@ class CancellationController extends Controller
             $namaTim = $cancellation->registration?->nama_tim ?? 'tim Anda';
 
             if ($statusBaru === 'disetujui') {
-                if ($cancellation->registration && $cancellation->registration->status_verifikasi !== 'dibatalkan') {
-                    $cancellation->registration->update([
-                        'status_verifikasi' => 'dibatalkan',
-                    ]);
+                if ($cancellation->registration) {
+                    $statusLama = $cancellation->registration->status_verifikasi;
 
-                    $cancellation->competition()
-                        ->where('kuota_terisi', '>', 0)
-                        ->decrement('kuota_terisi');
+                    if ($statusLama !== 'dibatalkan') {
+                        $cancellation->registration->update([
+                            'status_verifikasi' => 'dibatalkan',
+                        ]);
+
+                        if (! in_array($statusLama, ['dibatalkan', 'ditolak'], true)) {
+                            $cancellation->competition()
+                                ->where('kuota_terisi', '>', 0)
+                                ->decrement('kuota_terisi');
+                        }
+                    }
                 }
 
                 $judulNotif = 'Pembatalan Pendaftaran Disetujui';

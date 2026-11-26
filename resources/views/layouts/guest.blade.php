@@ -60,7 +60,7 @@
                     <a href="{{ route('register') }}" class="btn btn-primary px-3">Daftar</a>
                     @else
                     <span class="text-muted small me-2 d-none d-md-inline">Halo, <strong>{{ Auth::user()->name }}</strong></span>
-                    <a href="{{ Auth::user()->role === 'penyelenggara' ? url('/panitia/dashboard') : route('peserta.dashboard') }}" class="btn btn-primary btn-sm px-3">
+                    <a href="{{ Auth::user()->hasRole('penyelenggara') ? route('penyelenggara.dashboard') : route('peserta.dashboard') }}" class="btn btn-primary btn-sm px-3">
                         <i class="bi bi-speedometer2 me-1"></i> Dashboard
                     </a>
                     @endguest

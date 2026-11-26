@@ -39,7 +39,7 @@ Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
 Route::post('/register', [AuthController::class, 'register']);
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 /*
 |--------------------------------------------------------------------------
@@ -53,7 +53,7 @@ Route::middleware(['auth', 'role:penyelenggara'])
     ->group(function () {
         Route::get('/dashboard', [OrganizerDashboardController::class, 'index'])->name('dashboard');
 
-        // CRUD Lomba
+        // Master Kompetisi / Lomba (M3)
         Route::resource('lomba', CompetitionController::class)
             ->except(['show'])
             ->parameters(['lomba' => 'id']);
@@ -63,21 +63,21 @@ Route::middleware(['auth', 'role:penyelenggara'])
             ->except(['show'])
             ->parameters(['kategori' => 'id']);
 
-        // Master Jenjang Pendidikan (M2 - Hikam UAS Step 3)
+        // Master Jenjang Pendidikan (M2)
         Route::resource('jenjang', EducationLevelController::class)
             ->except(['show'])
             ->parameters(['jenjang' => 'id']);
 
-        // Validasi berkas pendaftaran tim
+        // Validasi berkas pendaftaran tim (T2)
         Route::get('/validasi', [VerificationController::class, 'index'])->name('validasi.index');
         Route::patch('/validasi/{id}', [VerificationController::class, 'updateStatus'])->name('validasi.update');
 
-        // Penilaian karya & Laporan Query Builder (Ashar - UAS Step 1)
+        // Penilaian karya (T4) & Laporan Rekapitulasi Query Builder
         Route::get('/submission', [SubmissionController::class, 'organizerIndex'])->name('submission.index');
         Route::patch('/submission/{id}/nilai', [SubmissionController::class, 'grade'])->name('submission.grade');
         Route::get('/laporan', [ReportController::class, 'index'])->name('laporan.index');
 
-        // Manajemen Pengajuan Pembatalan (T5 - Hikam UAS Step 3)
+        // Manajemen Pengajuan Pembatalan (T5)
         Route::get('/pembatalan', [CancellationController::class, 'organizerIndex'])->name('pembatalan.index');
         Route::patch('/pembatalan/{id}', [CancellationController::class, 'process'])->name('pembatalan.process');
     });
@@ -94,19 +94,19 @@ Route::middleware(['auth', 'role:peserta'])
     ->group(function () {
         Route::get('/dashboard', [ParticipantDashboardController::class, 'index'])->name('dashboard');
 
-        // Pendaftaran Tim & Pembayaran (Ashar)
+        // Pendaftaran Tim (T1) & Pembayaran Invoice (T3)
         Route::get('/daftar/{competition_id}', [RegistrationController::class, 'create'])->name('daftar.create');
         Route::post('/daftar', [RegistrationController::class, 'store'])->name('daftar.store');
         Route::get('/pendaftaran', [RegistrationController::class, 'index'])->name('pendaftaran.index');
         Route::get('/invoice/{id}', [PaymentController::class, 'show'])->name('invoice.show');
         Route::post('/invoice/{id}/bayar', [PaymentController::class, 'simulasiBayar'])->name('invoice.bayar');
 
-        // Pengumpulan Karya (Ashar - UAS Step 1)
+        // Pengumpulan Karya (T4)
         Route::get('/submission', [SubmissionController::class, 'index'])->name('submission.index');
         Route::get('/submission/{registration_id}', [SubmissionController::class, 'create'])->name('submission.create');
         Route::post('/submission/{registration_id}', [SubmissionController::class, 'store'])->name('submission.store');
 
-        // Pengajuan Pembatalan Pendaftaran (T5 - Hikam UAS Step 3)
+        // Pengajuan Pembatalan Pendaftaran (T5)
         Route::get('/pembatalan', [CancellationController::class, 'index'])->name('pembatalan.index');
         Route::post('/pembatalan/{registration_id}', [CancellationController::class, 'store'])->name('pembatalan.store');
 

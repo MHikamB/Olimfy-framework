@@ -9,9 +9,9 @@
     <div class="sidebar-wrapper">
         <nav class="mt-2" aria-label="Navigasi utama">
             <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu" data-accordion="false">
-                @if (Auth::user()?->role === 'penyelenggara')
+                @if (Auth::user()?->hasRole('penyelenggara'))
                     @include('layouts.partials.sidebar-penyelenggara')
-                @elseif (Auth::user()?->role === 'peserta')
+                @elseif (Auth::user()?->hasRole('peserta'))
                     @include('layouts.partials.sidebar-peserta')
                 @endif
             </ul>

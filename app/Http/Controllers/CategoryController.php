@@ -23,9 +23,10 @@ class CategoryController extends Controller
 
         $categories = Category::query()
             ->when($search !== '', function (Builder $query) use ($search): void {
-                $query->where(function (Builder $query) use ($search): void {
-                    $query->where('nama_kategori', 'like', "%{$search}%")
-                        ->orWhere('deskripsi', 'like', "%{$search}%");
+                $like = '%'.mb_strtolower($search).'%';
+                $query->where(function (Builder $query) use ($like): void {
+                    $query->whereRaw('LOWER(nama_kategori) LIKE ?', [$like])
+                        ->orWhereRaw("LOWER(COALESCE(deskripsi, '')) LIKE ?", [$like]);
                 });
             })
             ->orderBy('nama_kategori')
@@ -66,13 +67,16 @@ class CategoryController extends Controller
     }
 
     /**
-     * Perbarui data kategori.
+     * Perbarui data kategori dan sinkronkan label kategori pada kompetisi terkait.
      */
     public function update(UpdateCategoryRequest $request, int $id): RedirectResponse
     {
         $category = Category::findOrFail($id);
 
         $category->update($request->validated());
+
+        Competition::where('category_id', $category->id)
+            ->update(['kategori' => $category->nama_kategori]);
 
         return redirect()
             ->route('penyelenggara.kategori.index')
@@ -92,10 +96,6 @@ class CategoryController extends Controller
                 ->with('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh data kompetisi.');
         }
 
-        if ($category->competitions()->exists()) {
-            return back()->with('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh data kompetisi.');
-        }
-
         $category->delete();
 
         return redirect()
@@ -104,10 +104,7 @@ class CategoryController extends Controller
     }
 
     /**
-     * Cek pemakaian kategori pada kompetisi.
-     *
-     * Sebelum Step 3, kompetisi masih menyimpan nama kategori pada kolom
-     * `kategori`. Setelah kolom `category_id` tersedia, relasi ikut dicek.
+     * Cek pemakaian kategori pada kompetisi berdasarkan relasi atau kolom teks.
      */
     private function isUsedByCompetition(Category $category): bool
     {

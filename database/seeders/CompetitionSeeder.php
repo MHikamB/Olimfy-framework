@@ -10,9 +10,12 @@ use Illuminate\Database\Seeder;
 
 class CompetitionSeeder extends Seeder
 {
+    /**
+     * Seed data kompetisi contoh yang terhubung ke kategori dan jenjang.
+     */
     public function run(): void
     {
-        $organizer = User::where('email', 'panitia@stei.itb.ac.id')->first();
+        $organizer = User::where('email', 'panitia@stei.itb.ac.id')->firstOrFail();
 
         $competitions = [
             [
@@ -23,7 +26,7 @@ class CompetitionSeeder extends Seeder
                 'mode_pelaksanaan' => 'Hybrid',
                 'biaya_pendaftaran' => 150000,
                 'kuota' => 100,
-                'kuota_terisi' => 64,
+                'kuota_terisi' => 0,
                 'deadline_pendaftaran' => now()->addDays(20)->toDateString(),
                 'status' => 'Aktif',
             ],
@@ -35,7 +38,7 @@ class CompetitionSeeder extends Seeder
                 'mode_pelaksanaan' => 'Online',
                 'biaya_pendaftaran' => 50000,
                 'kuota' => 80,
-                'kuota_terisi' => 52,
+                'kuota_terisi' => 0,
                 'deadline_pendaftaran' => now()->addDays(15)->toDateString(),
                 'status' => 'Aktif',
             ],
@@ -47,7 +50,7 @@ class CompetitionSeeder extends Seeder
                 'mode_pelaksanaan' => 'Online',
                 'biaya_pendaftaran' => 0,
                 'kuota' => 200,
-                'kuota_terisi' => 145,
+                'kuota_terisi' => 0,
                 'deadline_pendaftaran' => now()->addDays(25)->toDateString(),
                 'status' => 'Aktif',
             ],
@@ -59,7 +62,7 @@ class CompetitionSeeder extends Seeder
                 'mode_pelaksanaan' => 'Offline',
                 'biaya_pendaftaran' => 100000,
                 'kuota' => 50,
-                'kuota_terisi' => 38,
+                'kuota_terisi' => 0,
                 'deadline_pendaftaran' => now()->addDays(12)->toDateString(),
                 'status' => 'Aktif',
             ],
@@ -71,7 +74,7 @@ class CompetitionSeeder extends Seeder
                 'mode_pelaksanaan' => 'Online',
                 'biaya_pendaftaran' => 75000,
                 'kuota' => 60,
-                'kuota_terisi' => 49,
+                'kuota_terisi' => 0,
                 'deadline_pendaftaran' => now()->addDays(18)->toDateString(),
                 'status' => 'Aktif',
             ],
@@ -83,7 +86,7 @@ class CompetitionSeeder extends Seeder
                 'mode_pelaksanaan' => 'Online',
                 'biaya_pendaftaran' => 35000,
                 'kuota' => 120,
-                'kuota_terisi' => 70,
+                'kuota_terisi' => 0,
                 'deadline_pendaftaran' => now()->addDays(30)->toDateString(),
                 'status' => 'Aktif',
             ],
@@ -93,11 +96,14 @@ class CompetitionSeeder extends Seeder
             $category = Category::where('nama_kategori', $comp['kategori'])->first();
             $level = EducationLevel::where('nama_jenjang', $comp['jenjang'])->first();
 
-            Competition::create(array_merge($comp, [
-                'organizer_id' => $organizer->id,
-                'category_id' => $category?->id,
-                'education_level_id' => $level?->id,
-            ]));
+            Competition::updateOrCreate(
+                ['judul' => $comp['judul']],
+                array_merge($comp, [
+                    'organizer_id' => $organizer->id,
+                    'category_id' => $category?->id,
+                    'education_level_id' => $level?->id,
+                ]),
+            );
         }
     }
 }

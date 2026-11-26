@@ -100,22 +100,26 @@
                                         @endif
                                     </td>
                                     <td class="text-end pe-3">
-                                        <div class="d-flex justify-content-end gap-1">
-                                            <button type="button"
-                                                    class="btn btn-sm btn-success"
-                                                    data-bs-toggle="modal"
-                                                    data-bs-target="#modalLolos{{ $registration->id }}">
-                                                <i class="bi bi-check-lg me-1" aria-hidden="true"></i>
-                                                Loloskan
-                                            </button>
-                                            <button type="button"
-                                                    class="btn btn-sm btn-danger"
-                                                    data-bs-toggle="modal"
-                                                    data-bs-target="#modalTolak{{ $registration->id }}">
-                                                <i class="bi bi-x-lg me-1" aria-hidden="true"></i>
-                                                Tolak
-                                            </button>
-                                        </div>
+                                        @if ($registration->status_verifikasi === 'dibatalkan')
+                                            <span class="small text-body-secondary">Dibatalkan</span>
+                                        @else
+                                            <div class="d-flex justify-content-end gap-1">
+                                                <button type="button"
+                                                        class="btn btn-sm btn-success"
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#modalLolos{{ $registration->id }}">
+                                                    <i class="bi bi-check-lg me-1" aria-hidden="true"></i>
+                                                    Loloskan
+                                                </button>
+                                                <button type="button"
+                                                        class="btn btn-sm btn-danger"
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#modalTolak{{ $registration->id }}">
+                                                    <i class="bi bi-x-lg me-1" aria-hidden="true"></i>
+                                                    Tolak
+                                                </button>
+                                            </div>
+                                        @endif
                                     </td>
                                 </tr>
                             @endforeach
@@ -127,6 +131,7 @@
     </div>
 
     @foreach ($registrations as $registration)
+        @continue($registration->status_verifikasi === 'dibatalkan')
         {{-- Modal Loloskan --}}
         <div class="modal fade"
              id="modalLolos{{ $registration->id }}"

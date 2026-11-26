@@ -76,14 +76,14 @@
                         <div class="card-body d-flex flex-column">
                             <div class="d-flex justify-content-between align-items-start mb-2">
                                 <span class="badge bg-primary">{{ $comp->kategori }}</span>
-                                @auth
+                                @if(auth()->check() && auth()->user()->hasRole('peserta'))
                                 <form action="{{ route('bookmarks.toggle', $comp->id) }}" method="POST">
                                     @csrf
                                     <button type="submit" class="btn btn-sm btn-light border-0 text-danger" title="Simpan Lomba">
                                         <i class="bi {{ auth()->user()->bookmarkedCompetitions->contains($comp->id) ? 'bi-bookmark-fill' : 'bi-bookmark' }}"></i>
                                     </button>
                                 </form>
-                                @endauth
+                                @endif
                             </div>
                             <h6 class="fw-bold">{{ $comp->judul }}</h6>
                             <p class="text-muted small mb-2"><i class="bi bi-building me-1"></i>{{ $comp->organizer->name ?? 'Penyelenggara' }}</p>

@@ -22,6 +22,8 @@ class StoreCompetitionRequest extends FormRequest
      */
     public function rules(): array
     {
+        $deadlineRule = $this->isMethod('POST') ? 'after:today' : 'after_or_equal:today';
+
         return [
             'judul' => ['required', 'string', 'max:255'],
             'category_id' => ['required_without:kategori', 'nullable', 'exists:categories,id'],
@@ -31,7 +33,8 @@ class StoreCompetitionRequest extends FormRequest
             'mode_pelaksanaan' => ['required', 'in:Online,Offline,Hybrid'],
             'biaya_pendaftaran' => ['required', 'numeric', 'min:0'],
             'kuota' => ['required', 'integer', 'min:1'],
-            'deadline_pendaftaran' => ['required', 'date', 'after:today'],
+            'deadline_pendaftaran' => ['required', 'date', $deadlineRule],
+            'status' => ['nullable', 'in:Aktif,Tutup'],
             'deskripsi' => ['required', 'string'],
             'poster' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
         ];
@@ -65,6 +68,8 @@ class StoreCompetitionRequest extends FormRequest
             'deadline_pendaftaran.required' => 'Batas pendaftaran wajib diisi.',
             'deadline_pendaftaran.date' => 'Batas pendaftaran harus berupa tanggal yang valid.',
             'deadline_pendaftaran.after' => 'Batas pendaftaran harus setelah hari ini.',
+            'deadline_pendaftaran.after_or_equal' => 'Batas pendaftaran minimal hari ini.',
+            'status.in' => 'Status lomba harus Aktif atau Tutup.',
             'deskripsi.required' => 'Deskripsi lomba wajib diisi.',
             'deskripsi.string' => 'Deskripsi lomba harus berupa teks.',
             'poster.image' => 'Poster harus berupa gambar.',

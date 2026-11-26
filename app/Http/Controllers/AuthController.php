@@ -40,10 +40,11 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         $user = $request->user();
+        $userRole = $user->roleRecord?->nama_role ?? $user->role;
 
-        session(['user_role' => $user->role]);
+        session(['user_role' => $userRole]);
 
-        return $this->redirectToDashboard($user->role);
+        return $this->redirectToDashboard($userRole);
     }
 
     /**
@@ -66,7 +67,14 @@ class AuthController extends Controller
             'role' => ['required', Rule::in(['peserta', 'penyelenggara'])],
         ]);
 
-        $role = Role::where('nama_role', $validated['role'])->firstOrFail();
+        $role = Role::firstOrCreate(
+            ['nama_role' => $validated['role']],
+            [
+                'deskripsi' => $validated['role'] === 'penyelenggara'
+                    ? 'Penyelenggara kompetisi'
+                    : 'Peserta kompetisi',
+            ],
+        );
 
         $user = User::create([
             'name' => $validated['name'],

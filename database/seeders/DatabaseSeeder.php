@@ -11,9 +11,10 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RoleSeeder::class,
             UserSeeder::class,
-            CategorySeeder::class, // Seeder M1 dari Step 1 Ashar
+            CategorySeeder::class,
             EducationLevelSeeder::class,
             CompetitionSeeder::class,
+            DemoTransactionSeeder::class,
         ]);
     }
 }

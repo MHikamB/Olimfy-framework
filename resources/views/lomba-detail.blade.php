@@ -67,21 +67,27 @@
                 </ul>
 
                 <div class="d-grid gap-2">
-                    <a href="{{ url('/peserta/daftar/' . $competition->id) }}" class="btn btn-success btn-lg fw-bold">
-                        <i class="bi bi-pencil-square me-1"></i> Daftar Sekarang
-                    </a>
-
-                    @auth
-                    <form action="{{ route('bookmarks.toggle', $competition->id) }}" method="POST" class="d-grid">
-                        @csrf
-                        <button type="submit" class="btn {{ $isBookmarked ? 'btn-warning' : 'btn-outline-secondary' }}">
-                            <i class="bi {{ $isBookmarked ? 'bi-bookmark-fill' : 'bi-bookmark' }} me-1"></i>
-                            {{ $isBookmarked ? 'Tersimpan di Watchlist' : 'Simpan Lomba' }}
-                        </button>
-                    </form>
+                    @if (auth()->check() && auth()->user()->hasRole('penyelenggara'))
+                        <a href="{{ route('penyelenggara.dashboard') }}" class="btn btn-outline-primary">
+                            <i class="bi bi-speedometer2 me-1"></i> Buka Panel Penyelenggara
+                        </a>
                     @else
-                    <a href="{{ route('login') }}" class="btn btn-outline-secondary">Login untuk Simpan Lomba</a>
-                    @endauth
+                        <a href="{{ route('peserta.daftar.create', $competition->id) }}" class="btn btn-success btn-lg fw-bold">
+                            <i class="bi bi-pencil-square me-1"></i> Daftar Sekarang
+                        </a>
+
+                        @auth
+                        <form action="{{ route('bookmarks.toggle', $competition->id) }}" method="POST" class="d-grid">
+                            @csrf
+                            <button type="submit" class="btn {{ $isBookmarked ? 'btn-warning' : 'btn-outline-secondary' }}">
+                                <i class="bi {{ $isBookmarked ? 'bi-bookmark-fill' : 'bi-bookmark' }} me-1"></i>
+                                {{ $isBookmarked ? 'Tersimpan di Watchlist' : 'Simpan Lomba' }}
+                            </button>
+                        </form>
+                        @else
+                        <a href="{{ route('login') }}" class="btn btn-outline-secondary">Login untuk Simpan Lomba</a>
+                        @endauth
+                    @endif
                 </div>
             </div>
         </div>
