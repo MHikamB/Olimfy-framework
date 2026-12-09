@@ -36,17 +36,13 @@ class CategoryController extends Controller
         return view('penyelenggara.categories.index', compact('categories', 'search'));
     }
 
-    /**
-     * Tampilkan formulir tambah kategori.
-     */
+
     public function create(): View
     {
         return view('penyelenggara.categories.create');
     }
 
-    /**
-     * Simpan kategori baru.
-     */
+
     public function store(StoreCategoryRequest $request): RedirectResponse
     {
         Category::create($request->validated());
@@ -56,9 +52,7 @@ class CategoryController extends Controller
             ->with('success', 'Kategori berhasil ditambahkan!');
     }
 
-    /**
-     * Tampilkan formulir edit kategori.
-     */
+
     public function edit(int $id): View
     {
         $category = Category::findOrFail($id);
@@ -66,9 +60,6 @@ class CategoryController extends Controller
         return view('penyelenggara.categories.edit', compact('category'));
     }
 
-    /**
-     * Perbarui data kategori dan sinkronkan label kategori pada kompetisi terkait.
-     */
     public function update(UpdateCategoryRequest $request, int $id): RedirectResponse
     {
         $category = Category::findOrFail($id);
@@ -83,9 +74,7 @@ class CategoryController extends Controller
             ->with('success', 'Kategori berhasil diperbarui!');
     }
 
-    /**
-     * Hapus kategori jika belum dipakai oleh kompetisi mana pun.
-     */
+
     public function destroy(int $id): RedirectResponse
     {
         $category = Category::findOrFail($id);
@@ -103,9 +92,6 @@ class CategoryController extends Controller
             ->with('success', 'Kategori berhasil dihapus!');
     }
 
-    /**
-     * Cek pemakaian kategori pada kompetisi berdasarkan relasi atau kolom teks.
-     */
     private function isUsedByCompetition(Category $category): bool
     {
         return Competition::query()
