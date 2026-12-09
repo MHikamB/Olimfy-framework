@@ -3,10 +3,10 @@
 @section('title', 'Unggah Karya Tim')
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-            <h1 class="h4 mb-1">Formulir Pengumpulan Karya</h1>
-            <p class="text-body-secondary mb-0">
+            <h1 class="h4 fw-bold mb-1">Formulir Pengumpulan Karya</h1>
+            <p class="text-body-secondary small mb-0">
                 Tim <strong>{{ $registration->nama_tim }}</strong> &middot; {{ $registration->competition?->judul ?? '-' }}
             </p>
         </div>
@@ -30,10 +30,10 @@
         </div>
     @endif
 
-    <div class="card card-primary card-outline shadow-sm">
+    <div class="card border-top border-primary border-3">
         <div class="card-header">
-            <h2 class="card-title h6 mb-0 fw-bold">
-                <i class="bi bi-file-earmark-code-fill me-2" aria-hidden="true"></i>
+            <h2 class="h6 mb-0 fw-bold">
+                <i class="bi bi-file-earmark-code-fill text-primary me-2" aria-hidden="true"></i>
                 Detail Karya Lomba
             </h2>
         </div>

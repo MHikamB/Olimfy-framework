@@ -3,10 +3,10 @@
 @section('title', 'Pengumpulan Karya')
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-            <h1 class="h4 mb-1">Pengumpulan Karya Lomba</h1>
-            <p class="text-body-secondary mb-0">Unggah karya untuk pendaftaran tim yang sudah lolos verifikasi berkas dan lunas pembayaran.</p>
+            <h1 class="h4 fw-bold mb-1">Pengumpulan Karya Lomba</h1>
+            <p class="text-body-secondary small mb-0">Unggah karya untuk pendaftaran tim yang sudah lolos verifikasi berkas dan lunas pembayaran.</p>
         </div>
         <a href="{{ route('peserta.pendaftaran.index') }}" class="btn btn-outline-secondary btn-sm">
             <i class="bi bi-journal-check me-1" aria-hidden="true"></i>
@@ -14,10 +14,10 @@
         </a>
     </div>
 
-    <div class="card shadow-sm">
+    <div class="card">
         <div class="card-header">
-            <h2 class="card-title h6 mb-0 fw-bold">
-                <i class="bi bi-cloud-arrow-up-fill me-2" aria-hidden="true"></i>
+            <h2 class="h6 mb-0 fw-bold">
+                <i class="bi bi-cloud-arrow-up-fill text-primary me-2" aria-hidden="true"></i>
                 Daftar Tim Memenuhi Syarat Submission
             </h2>
         </div>
