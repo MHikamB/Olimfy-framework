@@ -3,10 +3,10 @@
 @section('title', 'Manajemen Lomba')
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-            <h1 class="h4 mb-1">Manajemen Lomba</h1>
-            <p class="text-body-secondary mb-0">Kelola kompetisi yang Anda selenggarakan.</p>
+            <h1 class="h4 fw-bold mb-1">Manajemen Lomba</h1>
+            <p class="text-body-secondary small mb-0">Kelola kompetisi yang Anda selenggarakan.</p>
         </div>
         <a href="{{ route('penyelenggara.lomba.create') }}" class="btn btn-primary btn-sm">
             <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
@@ -14,11 +14,11 @@
         </a>
     </div>
 
-    <div class="card shadow-sm">
+    <div class="card">
         <div class="card-header">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <h2 class="card-title h6 mb-0 fw-bold">
-                    <i class="bi bi-trophy me-2" aria-hidden="true"></i>
+                <h2 class="h6 mb-0 fw-bold">
+                    <i class="bi bi-trophy text-primary me-2" aria-hidden="true"></i>
                     Daftar Lomba
                 </h2>
 

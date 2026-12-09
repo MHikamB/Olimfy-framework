@@ -3,10 +3,10 @@
 @section('title', 'Buat Lomba')
 
 @section('content')
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-            <h1 class="h4 mb-1">Buat Lomba Baru</h1>
-            <p class="text-body-secondary mb-0">Lengkapi informasi kompetisi yang akan dipublikasikan.</p>
+            <h1 class="h4 fw-bold mb-1">Buat Lomba Baru</h1>
+            <p class="text-body-secondary small mb-0">Lengkapi informasi kompetisi yang akan dipublikasikan.</p>
         </div>
         <a href="{{ route('penyelenggara.lomba.index') }}" class="btn btn-outline-secondary btn-sm">
             <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
@@ -14,10 +14,10 @@
         </a>
     </div>
 
-    <div class="card shadow-sm">
+    <div class="card border-top border-primary border-3">
         <div class="card-header">
-            <h2 class="card-title h6 mb-0 fw-bold">
-                <i class="bi bi-trophy me-2" aria-hidden="true"></i>
+            <h2 class="h6 mb-0 fw-bold">
+                <i class="bi bi-trophy text-primary me-2" aria-hidden="true"></i>
                 Formulir Kompetisi
             </h2>
         </div>

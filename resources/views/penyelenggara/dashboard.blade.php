@@ -3,10 +3,10 @@
 @section('title', 'Dashboard Penyelenggara')
 
 @section('content')
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-            <h1 class="h4 mb-1">Dashboard Penyelenggara</h1>
-            <p class="text-body-secondary mb-0">Ringkasan performa dan aktivitas lomba Anda.</p>
+            <h1 class="h4 fw-bold mb-1">Dashboard Penyelenggara</h1>
+            <p class="text-body-secondary small mb-0">Ringkasan performa dan aktivitas lomba Anda.</p>
         </div>
         <a href="{{ route('penyelenggara.lomba.create') }}" class="btn btn-primary btn-sm">
             <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>
@@ -46,17 +46,17 @@
     <div class="row g-3 mb-4">
         @foreach ($kpis as $kpi)
             <div class="col-12 col-sm-6 col-xl-3">
-                <div class="card border-0 shadow-sm h-100">
-                    <div class="card-body d-flex justify-content-between align-items-center">
+                <div class="card h-100">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="rounded-3 bg-{{ $kpi['color'] }}-subtle text-{{ $kpi['color'] === 'info' || $kpi['color'] === 'warning' ? $kpi['color'].'-emphasis' : $kpi['color'] }} d-flex align-items-center justify-content-center flex-shrink-0"
+                             style="width: 48px; height: 48px;">
+                            <i class="bi {{ $kpi['icon'] }} fs-5" aria-hidden="true"></i>
+                        </div>
                         <div>
-                            <div class="text-body-secondary text-uppercase small fw-semibold">
+                            <div class="text-body-secondary small">
                                 {{ $kpi['label'] }}
                             </div>
-                            <div class="fs-3 fw-bold">{{ $kpi['value'] }}</div>
-                        </div>
-                        <div class="bg-{{ $kpi['color'] }} bg-opacity-10 text-{{ $kpi['color'] }} rounded-circle d-flex align-items-center justify-content-center"
-                             style="width: 48px; height: 48px;">
-                            <i class="bi {{ $kpi['icon'] }} fs-4" aria-hidden="true"></i>
+                            <div class="fs-4 fw-bold">{{ $kpi['value'] }}</div>
                         </div>
                     </div>
                 </div>
@@ -64,10 +64,10 @@
         @endforeach
     </div>
 
-    <div class="card shadow-sm">
+    <div class="card">
         <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <h2 class="card-title h6 mb-0 fw-bold">
-                <i class="bi bi-clock-history me-2" aria-hidden="true"></i>
+            <h2 class="h6 mb-0 fw-bold">
+                <i class="bi bi-clock-history text-primary me-2" aria-hidden="true"></i>
                 5 Kompetisi Terbaru
             </h2>
             <a href="{{ route('penyelenggara.lomba.index') }}" class="btn btn-outline-primary btn-sm">

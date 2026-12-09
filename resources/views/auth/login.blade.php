@@ -3,6 +3,7 @@
 @section('title', 'Masuk')
 
 @section('content')
+    <h1 class="h5 fw-bold text-center mb-1">Selamat Datang Kembali</h1>
     <p class="login-box-msg">Masuk untuk mengelola akun OLIMFY Anda.</p>
 
     @if ($errors->any())
@@ -54,7 +55,7 @@
         </button>
     </form>
 
-    <p class="mt-3 mb-0 text-center">
-        Belum punya akun? <a href="{{ route('register') }}">Daftar di sini</a>
+    <p class="mt-3 mb-0 text-center small text-body-secondary">
+        Belum punya akun? <a href="{{ route('register') }}" class="fw-semibold text-decoration-none">Daftar di sini</a>
     </p>
 @endsection
