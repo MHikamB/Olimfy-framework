@@ -3,15 +3,14 @@
 @section('title', 'Laporan Rekap Kompetisi')
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-            <h1 class="h4 mb-1">Laporan &amp; Rekapitulasi Kompetisi</h1>
-            <p class="text-body-secondary mb-0">Ringkasan agregat pendaftar, kelulusan berkas, pendapatan lunas, dan rata-rata skor karya.</p>
+            <h1 class="h4 fw-bold mb-1">Laporan &amp; Rekapitulasi Kompetisi</h1>
+            <p class="text-body-secondary small mb-0">Ringkasan agregat pendaftar, kelulusan berkas, pendapatan lunas, dan rata-rata skor karya.</p>
         </div>
     </div>
 
-    {{-- Filter Form --}}
-    <div class="card shadow-sm mb-4">
+    <div class="card mb-4">
         <div class="card-body">
             <form method="GET" action="{{ route('penyelenggara.laporan.index') }}" class="row g-3 align-items-end">
                 <div class="col-md-4">
@@ -48,47 +47,65 @@
         </div>
     </div>
 
-    {{-- Summary KPI Cards --}}
     <div class="row g-3 mb-4">
-        <div class="col-md-3">
-            <div class="card border-0 shadow-sm bg-primary text-white h-100">
-                <div class="card-body">
-                    <div class="small opacity-75">Jumlah Kompetisi</div>
-                    <div class="fs-3 fw-bold">{{ $summary['total_lomba'] }}</div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="rounded-3 bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
+                        <i class="bi bi-trophy-fill fs-5" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <div class="small text-body-secondary">Jumlah Kompetisi</div>
+                        <div class="fs-4 fw-bold">{{ $summary['total_lomba'] }}</div>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card border-0 shadow-sm bg-info text-dark h-100">
-                <div class="card-body">
-                    <div class="small">Total Tim Pendaftar</div>
-                    <div class="fs-3 fw-bold">{{ $summary['total_pendaftar'] }}</div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="rounded-3 bg-info-subtle text-info-emphasis d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
+                        <i class="bi bi-people-fill fs-5" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <div class="small text-body-secondary">Total Tim Pendaftar</div>
+                        <div class="fs-4 fw-bold">{{ $summary['total_pendaftar'] }}</div>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card border-0 shadow-sm bg-success text-white h-100">
-                <div class="card-body">
-                    <div class="small opacity-75">Tim Lolos Verifikasi</div>
-                    <div class="fs-3 fw-bold">{{ $summary['total_lolos'] }}</div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="rounded-3 bg-success-subtle text-success d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
+                        <i class="bi bi-patch-check-fill fs-5" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <div class="small text-body-secondary">Tim Lolos Verifikasi</div>
+                        <div class="fs-4 fw-bold">{{ $summary['total_lolos'] }}</div>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card border-0 shadow-sm bg-warning text-dark h-100">
-                <div class="card-body">
-                    <div class="small">Total Pendapatan Lunas</div>
-                    <div class="fs-4 fw-bold">{{ formatRupiah($summary['total_pendapatan']) }}</div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <div class="rounded-3 bg-warning-subtle text-warning-emphasis d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px;">
+                        <i class="bi bi-wallet2 fs-5" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <div class="small text-body-secondary">Total Pendapatan Lunas</div>
+                        <div class="fs-5 fw-bold text-primary">{{ formatRupiah($summary['total_pendapatan']) }}</div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    {{-- Tabel Rekap Per Kompetisi --}}
-    <div class="card shadow-sm mb-4">
+    <div class="card mb-4">
         <div class="card-header">
-            <h2 class="card-title h6 mb-0 fw-bold">
-                <i class="bi bi-table me-2" aria-hidden="true"></i>
+            <h2 class="h6 mb-0 fw-bold">
+                <i class="bi bi-table text-primary me-2" aria-hidden="true"></i>
                 Rekapitulasi Per Kompetisi
             </h2>
         </div>
@@ -144,11 +161,10 @@
         </div>
     </div>
 
-    {{-- Tabel Rekap Per Kategori --}}
-    <div class="card shadow-sm">
+    <div class="card">
         <div class="card-header">
-            <h2 class="card-title h6 mb-0 fw-bold">
-                <i class="bi bi-pie-chart-fill me-2" aria-hidden="true"></i>
+            <h2 class="h6 mb-0 fw-bold">
+                <i class="bi bi-pie-chart-fill text-primary me-2" aria-hidden="true"></i>
                 Rekapitulasi Per Kategori
             </h2>
         </div>
