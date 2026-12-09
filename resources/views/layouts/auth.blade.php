@@ -7,45 +7,45 @@
 
     <title>@yield('title', 'Autentikasi') | OLIMFY</title>
 
-    {{-- Bootstrap Icons --}}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-
-    {{-- AdminLTE 4 (sudah termasuk Bootstrap 5) --}}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.2/dist/css/adminlte.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{{ asset('css/olimfy-theme.css') }}">
 
     @stack('styles')
 </head>
-<body class="login-page bg-body-secondary">
-    <div class="login-box">
-        <div class="login-logo">
-            <a href="{{ url('/') }}"><b>OLIM</b>FY</a>
-        </div>
+<body class="olimfy-auth-page">
+    <div class="mb-4 text-center">
+        <a href="{{ route('home') }}" class="olimfy-brand fs-3">
+            <i class="bi bi-trophy-fill text-warning"></i> OLIMFY
+        </a>
+    </div>
 
-        <div class="card card-outline card-primary">
-            <div class="card-body login-card-body">
-                @if (session('success'))
-                    <div class="alert alert-success" role="alert">
-                        {{ session('success') }}
-                    </div>
-                @endif
+    <div class="olimfy-auth-card">
+        <div class="olimfy-auth-card-accent"></div>
+        <div class="p-4 p-sm-4">
+            @if (session('success'))
+                <div class="alert alert-success" role="alert">
+                    {{ session('success') }}
+                </div>
+            @endif
 
-                @if (session('error'))
-                    <div class="alert alert-danger" role="alert">
-                        {{ session('error') }}
-                    </div>
-                @endif
+            @if (session('error'))
+                <div class="alert alert-danger" role="alert">
+                    {{ session('error') }}
+                </div>
+            @endif
 
-                @yield('content')
-            </div>
+            @yield('content')
         </div>
     </div>
 
-    {{-- Bootstrap 5: Popper sudah termasuk dalam bundle --}}
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <div class="mt-4 text-center">
+        <a href="{{ route('home') }}" class="text-decoration-none small text-secondary">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Kembali ke Beranda
+        </a>
+    </div>
 
-    {{-- AdminLTE 4 --}}
-    <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.10.2/dist/js/adminlte.min.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     @stack('scripts')
 </body>
 </html>
