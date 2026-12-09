@@ -3,10 +3,10 @@
 @section('title', 'Penilaian Karya Peserta')
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-            <h1 class="h4 mb-1">Penilaian Karya Peserta</h1>
-            <p class="text-body-secondary mb-0">Periksa karya yang dikumpulkan peserta dan berikan skor penilaian juri.</p>
+            <h1 class="h4 fw-bold mb-1">Penilaian Karya Peserta</h1>
+            <p class="text-body-secondary small mb-0">Periksa karya yang dikumpulkan peserta dan berikan skor penilaian juri.</p>
         </div>
         <a href="{{ route('penyelenggara.laporan.index') }}" class="btn btn-outline-primary btn-sm">
             <i class="bi bi-bar-chart-line me-1" aria-hidden="true"></i>
@@ -24,10 +24,10 @@
         </div>
     @endif
 
-    <div class="card shadow-sm">
+    <div class="card">
         <div class="card-header">
-            <h2 class="card-title h6 mb-0 fw-bold">
-                <i class="bi bi-award me-2" aria-hidden="true"></i>
+            <h2 class="h6 mb-0 fw-bold">
+                <i class="bi bi-award text-primary me-2" aria-hidden="true"></i>
                 Daftar Karya Masuk ({{ $submissions->count() }})
             </h2>
         </div>

@@ -7,26 +7,35 @@
 
     <title>@yield('title', 'OLIMFY')</title>
 
-    {{-- Bootstrap Icons --}}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-
-    {{-- OverlayScrollbars --}}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/styles/overlayscrollbars.min.css">
-
-    {{-- AdminLTE 4 (sudah termasuk Bootstrap 5) --}}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.2/dist/css/adminlte.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{{ asset('css/olimfy-theme.css') }}">
 
     @stack('styles')
 </head>
-<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
-    <div class="app-wrapper">
-        @include('layouts.partials.navbar')
-        @include('layouts.partials.sidebar')
+<body>
+    @include('layouts.partials.navbar')
 
-        <main class="app-main">
-            <div class="app-content">
-                <div class="container-fluid py-3">
-                    {{-- Flash Message --}}
+    <div class="olimfy-shell">
+        <aside class="olimfy-sidebar d-none d-lg-block" aria-label="Menu navigasi">
+            @include('layouts.partials.sidebar')
+        </aside>
+
+        <div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="olimfySidebarOffcanvas" aria-labelledby="olimfySidebarOffcanvasLabel" style="width: 270px;">
+            <div class="offcanvas-header border-bottom">
+                <a href="{{ route('home') }}" class="olimfy-brand fs-5" id="olimfySidebarOffcanvasLabel">
+                    <i class="bi bi-trophy-fill text-warning"></i> OLIMFY
+                </a>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup menu"></button>
+            </div>
+            <div class="offcanvas-body px-2 py-3">
+                @include('layouts.partials.sidebar')
+            </div>
+        </div>
+
+        <div class="olimfy-main">
+            <main class="olimfy-content">
+                <div class="container-fluid px-0">
                     @if (session('success'))
                         <div class="alert alert-success alert-dismissible fade show" role="alert">
                             <i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i>
@@ -45,37 +54,13 @@
 
                     @yield('content')
                 </div>
-            </div>
-        </main>
+            </main>
 
-        @include('layouts.partials.footer')
+            @include('layouts.partials.footer')
+        </div>
     </div>
 
-    {{-- OverlayScrollbars --}}
-    <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/browser/overlayscrollbars.browser.es6.min.js"></script>
-
-    {{-- Bootstrap 5: Popper sudah termasuk dalam bundle --}}
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
-    {{-- AdminLTE 4 --}}
-    <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.10.2/dist/js/adminlte.min.js"></script>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const sidebarWrapper = document.querySelector('.sidebar-wrapper');
-
-            if (sidebarWrapper && typeof OverlayScrollbarsGlobal !== 'undefined') {
-                OverlayScrollbarsGlobal.OverlayScrollbars(sidebarWrapper, {
-                    scrollbars: {
-                        theme: 'os-theme-light',
-                        autoHide: 'leave',
-                        clickScroll: true,
-                    },
-                });
-            }
-        });
-    </script>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     @stack('scripts')
 </body>
 </html>
