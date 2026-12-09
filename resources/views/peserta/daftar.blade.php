@@ -3,10 +3,10 @@
 @section('title', 'Formulir Pendaftaran Tim')
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-            <h1 class="h4 mb-1">Formulir Pendaftaran Tim</h1>
-            <p class="text-body-secondary mb-0">Lengkapi data tim, anggota, dan berkas persyaratan kompetisi.</p>
+            <h1 class="h4 fw-bold mb-1">Formulir Pendaftaran Tim</h1>
+            <p class="text-body-secondary small mb-0">Lengkapi data tim, anggota, dan berkas persyaratan kompetisi.</p>
         </div>
         <a href="{{ route('peserta.pendaftaran.index') }}" class="btn btn-outline-secondary btn-sm">
             <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
@@ -32,10 +32,9 @@
         @csrf
         <input type="hidden" name="competition_id" value="{{ $competition->id }}">
 
-        {{-- Card 1: Informasi Kompetisi --}}
-        <div class="card card-primary card-outline mb-4 shadow-sm">
+        <div class="card mb-4 border-top border-primary border-3">
             <div class="card-header">
-                <h2 class="card-title h6 mb-0 fw-bold">
+                <h2 class="h6 mb-0 fw-bold text-primary">
                     <i class="bi bi-trophy me-2" aria-hidden="true"></i>
                     1. Informasi Kompetisi
                 </h2>
@@ -66,11 +65,10 @@
             </div>
         </div>
 
-        {{-- Card 2: Identitas Tim & Ketua --}}
-        <div class="card mb-4 shadow-sm">
+        <div class="card mb-4">
             <div class="card-header">
-                <h2 class="card-title h6 mb-0 fw-bold">
-                    <i class="bi bi-people-fill me-2" aria-hidden="true"></i>
+                <h2 class="h6 mb-0 fw-bold">
+                    <i class="bi bi-people-fill text-primary me-2" aria-hidden="true"></i>
                     2. Identitas Tim &amp; Ketua
                 </h2>
             </div>
@@ -151,11 +149,10 @@
             </div>
         </div>
 
-        {{-- Card 3: Identitas Anggota Tim (Opsional) --}}
-        <div class="card mb-4 shadow-sm">
+        <div class="card mb-4">
             <div class="card-header">
-                <h2 class="card-title h6 mb-0 fw-bold">
-                    <i class="bi bi-person-plus-fill me-2" aria-hidden="true"></i>
+                <h2 class="h6 mb-0 fw-bold">
+                    <i class="bi bi-person-plus-fill text-primary me-2" aria-hidden="true"></i>
                     3. Identitas Anggota Tim <span class="text-body-secondary fw-normal">(Opsional)</span>
                 </h2>
             </div>
@@ -258,11 +255,10 @@
             </div>
         </div>
 
-        {{-- Card 4: Unggah Dokumen Berkas --}}
-        <div class="card mb-4 shadow-sm">
+        <div class="card mb-4">
             <div class="card-header">
-                <h2 class="card-title h6 mb-0 fw-bold">
-                    <i class="bi bi-file-earmark-arrow-up-fill me-2" aria-hidden="true"></i>
+                <h2 class="h6 mb-0 fw-bold">
+                    <i class="bi bi-file-earmark-arrow-up-fill text-primary me-2" aria-hidden="true"></i>
                     4. Unggah Dokumen Berkas
                 </h2>
             </div>

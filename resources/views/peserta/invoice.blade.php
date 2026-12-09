@@ -3,10 +3,10 @@
 @section('title', 'Invoice ' . $payment->kode_invoice)
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-            <h1 class="h4 mb-1">Invoice Tagihan Pendaftaran</h1>
-            <p class="text-body-secondary mb-0">Rincian biaya registrasi kompetisi dan simulasi konfirmasi pembayaran.</p>
+            <h1 class="h4 fw-bold mb-1">Invoice Tagihan Pendaftaran</h1>
+            <p class="text-body-secondary small mb-0">Rincian biaya registrasi kompetisi dan simulasi konfirmasi pembayaran.</p>
         </div>
         <a href="{{ route('peserta.pendaftaran.index') }}" class="btn btn-outline-secondary btn-sm">
             <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
@@ -14,11 +14,11 @@
         </a>
     </div>
 
-    <div class="card card-primary card-outline shadow-sm">
+    <div class="card border-top border-primary border-3">
         <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div>
-                <span class="fw-bold fs-5 text-primary">
-                    <i class="bi bi-award-fill me-1" aria-hidden="true"></i>
+                <span class="olimfy-brand fs-5">
+                    <i class="bi bi-trophy-fill text-warning" aria-hidden="true"></i>
                     OLIMFY
                 </span>
                 <span class="text-body-secondary ms-2 small">Platform Manajemen Kompetisi</span>
