@@ -22,10 +22,10 @@
         @method($method)
     @endif
 
-    <div class="card shadow-sm">
+    <div class="card border-top border-primary border-3">
         <div class="card-header">
-            <h2 class="card-title h6 mb-0 fw-bold">
-                <i class="bi bi-tags me-2" aria-hidden="true"></i>
+            <h2 class="h6 mb-0 fw-bold">
+                <i class="bi bi-tags text-primary me-2" aria-hidden="true"></i>
                 Informasi Kategori
             </h2>
         </div>

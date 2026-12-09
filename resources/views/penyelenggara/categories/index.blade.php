@@ -3,10 +3,10 @@
 @section('title', 'Master Kategori')
 
 @section('content')
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-            <h1 class="h4 mb-1">Master Kategori</h1>
-            <p class="text-body-secondary mb-0">
+            <h1 class="h4 fw-bold mb-1">Master Kategori</h1>
+            <p class="text-body-secondary small mb-0">
                 Kelola kategori yang dipakai pada kompetisi OLIMFY.
             </p>
         </div>
@@ -16,11 +16,11 @@
         </a>
     </div>
 
-    <div class="card shadow-sm">
+    <div class="card">
         <div class="card-header">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                <h2 class="card-title h6 mb-0 fw-bold">
-                    <i class="bi bi-tags me-2" aria-hidden="true"></i>
+                <h2 class="h6 mb-0 fw-bold">
+                    <i class="bi bi-tags text-primary me-2" aria-hidden="true"></i>
                     Daftar Kategori
                 </h2>
 
