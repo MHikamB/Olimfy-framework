@@ -22,10 +22,10 @@
         @method($method)
     @endif
 
-    <div class="card card-primary card-outline mb-4 shadow-sm">
+    <div class="card border-top border-primary border-3 mb-4">
         <div class="card-header">
-            <h2 class="card-title h6 mb-0 fw-bold">
-                <i class="bi bi-trophy me-2" aria-hidden="true"></i>
+            <h2 class="h6 mb-0 fw-bold">
+                <i class="bi bi-trophy text-primary me-2" aria-hidden="true"></i>
                 Informasi Lomba
             </h2>
         </div>
@@ -109,10 +109,10 @@
         </div>
     </div>
 
-    <div class="card mb-4 shadow-sm">
+    <div class="card mb-4">
         <div class="card-header">
-            <h2 class="card-title h6 mb-0 fw-bold">
-                <i class="bi bi-calendar2-check me-2" aria-hidden="true"></i>
+            <h2 class="h6 mb-0 fw-bold">
+                <i class="bi bi-calendar2-check text-primary me-2" aria-hidden="true"></i>
                 Pendaftaran &amp; Poster
             </h2>
         </div>
@@ -214,10 +214,10 @@
         </div>
     </div>
 
-    <div class="card mb-4 shadow-sm">
+    <div class="card mb-4">
         <div class="card-header">
-            <h2 class="card-title h6 mb-0 fw-bold">
-                <i class="bi bi-text-paragraph me-2" aria-hidden="true"></i>
+            <h2 class="h6 mb-0 fw-bold">
+                <i class="bi bi-text-paragraph text-primary me-2" aria-hidden="true"></i>
                 Deskripsi Lomba
             </h2>
         </div>
