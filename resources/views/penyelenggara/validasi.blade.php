@@ -3,9 +3,9 @@
 @section('title', 'Validasi Berkas')
 
 @section('content')
-    <div class="mb-3">
-        <h1 class="h4 mb-1">Validasi Berkas</h1>
-        <p class="text-body-secondary mb-0">
+    <div class="mb-4">
+        <h1 class="h4 fw-bold mb-1">Validasi Berkas</h1>
+        <p class="text-body-secondary small mb-0">
             Tinjau kelengkapan berkas dan tentukan status kelolosan setiap tim.
         </p>
     </div>
@@ -24,10 +24,10 @@
         </div>
     @endif
 
-    <div class="card shadow-sm">
+    <div class="card">
         <div class="card-header">
-            <h2 class="card-title h6 mb-0 fw-bold">
-                <i class="bi bi-file-earmark-check me-2" aria-hidden="true"></i>
+            <h2 class="h6 mb-0 fw-bold">
+                <i class="bi bi-file-earmark-check text-primary me-2" aria-hidden="true"></i>
                 Daftar Tim Pendaftar
             </h2>
         </div>
