@@ -3,7 +3,8 @@
 @section('title', 'Daftar')
 
 @section('content')
-    <p class="login-box-msg">Buat akun OLIMFY baru.</p>
+    <h1 class="h5 fw-bold text-center mb-1">Buat Akun Baru</h1>
+    <p class="login-box-msg">Daftar sebagai peserta atau penyelenggara kompetisi OLIMFY.</p>
 
     @if ($errors->any())
         <div class="alert alert-danger" role="alert">
@@ -94,7 +95,7 @@
         </button>
     </form>
 
-    <p class="mt-3 mb-0 text-center">
-        Sudah punya akun? <a href="{{ route('login') }}">Masuk di sini</a>
+    <p class="mt-3 mb-0 text-center small text-body-secondary">
+        Sudah punya akun? <a href="{{ route('login') }}" class="fw-semibold text-decoration-none">Masuk di sini</a>
     </p>
 @endsection
