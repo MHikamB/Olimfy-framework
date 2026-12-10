@@ -1,12 +1,13 @@
 @extends('layouts.guest')
 
+@section('title', 'Jelajah Lomba - OLIMFY')
+
 @section('content')
-<div class="container my-5">
+<div class="container my-4 my-lg-5">
     <div class="row g-4">
-        <!-- Kolom Kiri: Sidebar Filter -->
         <div class="col-lg-3">
-            <div class="card border-0 shadow-sm p-3">
-                <h5 class="fw-bold mb-3"><i class="bi bi-funnel me-1"></i> Filter Lomba</h5>
+            <div class="card p-3 sticky-lg-top" style="top: 84px;">
+                <h5 class="fw-bold mb-3 fs-6"><i class="bi bi-funnel text-primary me-1"></i> Filter Lomba</h5>
                 <form action="{{ route('explore') }}" method="GET">
                     <div class="mb-3">
                         <label class="form-label small fw-bold">Kata Kunci</label>
@@ -62,20 +63,24 @@
             </div>
         </div>
 
-        <!-- Kolom Kanan: Grid Kompetisi -->
         <div class="col-lg-9">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h4 class="fw-bold mb-0">Katalog Kompetisi</h4>
-                <span class="text-muted small">Menampilkan {{ $competitions->total() }} lomba</span>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h4 class="fw-bold mb-0">Katalog Kompetisi</h4>
+                    <span class="text-muted small">Menampilkan {{ $competitions->total() }} lomba tersedia</span>
+                </div>
             </div>
 
             <div class="row g-4">
                 @forelse($competitions as $comp)
                 <div class="col-md-6 col-lg-4">
-                    <div class="card h-100 border-0 shadow-sm">
+                    <div class="card h-100">
                         <div class="card-body d-flex flex-column">
                             <div class="d-flex justify-content-between align-items-start mb-2">
-                                <span class="badge bg-primary">{{ $comp->kategori }}</span>
+                                <div class="d-flex flex-wrap gap-1">
+                                    <span class="badge bg-primary-subtle text-primary">{{ $comp->kategori }}</span>
+                                    <span class="badge bg-secondary-subtle text-secondary">{{ $comp->jenjang }}</span>
+                                </div>
                                 @if(auth()->check() && auth()->user()->hasRole('peserta'))
                                 <form action="{{ route('bookmarks.toggle', $comp->id) }}" method="POST">
                                     @csrf
