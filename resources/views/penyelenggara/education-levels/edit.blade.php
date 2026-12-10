@@ -3,9 +3,20 @@
 @section('title', 'Edit Jenjang Pendidikan')
 
 @section('content')
-<div class="container-fluid py-4">
-    <div class="card shadow-sm" style="max-width: 600px;">
-        <div class="card-header fw-bold">Edit Jenjang Pendidikan</div>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h1 class="h4 fw-bold mb-1">Edit Jenjang Pendidikan</h1>
+            <p class="text-body-secondary small mb-0">Perbarui kode, nama, atau keterangan jenjang pendidikan.</p>
+        </div>
+        <a href="{{ route('penyelenggara.jenjang.index') }}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i> Kembali
+        </a>
+    </div>
+
+    <div class="card" style="max-width: 620px;">
+        <div class="card-header fw-bold">
+            <i class="bi bi-mortarboard text-primary me-2"></i> Formulir Edit Jenjang
+        </div>
         <div class="card-body">
             <form action="{{ route('penyelenggara.jenjang.update', $educationLevel->id) }}" method="POST">
                 @csrf
@@ -27,10 +38,9 @@
                 </div>
                 <div class="d-flex gap-2">
                     <button type="submit" class="btn btn-primary">Perbarui</button>
-                    <a href="{{ route('penyelenggara.jenjang.index') }}" class="btn btn-secondary">Batal</a>
+                    <a href="{{ route('penyelenggara.jenjang.index') }}" class="btn btn-outline-secondary">Batal</a>
                 </div>
             </form>
         </div>
     </div>
-</div>
 @endsection

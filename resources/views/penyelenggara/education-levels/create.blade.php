@@ -3,9 +3,20 @@
 @section('title', 'Tambah Jenjang Pendidikan')
 
 @section('content')
-<div class="container-fluid py-4">
-    <div class="card shadow-sm" style="max-width: 600px;">
-        <div class="card-header fw-bold">Tambah Jenjang Pendidikan</div>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h1 class="h4 fw-bold mb-1">Tambah Jenjang Pendidikan</h1>
+            <p class="text-body-secondary small mb-0">Tambahkan referensi jenjang baru untuk kategori sasaran kompetisi.</p>
+        </div>
+        <a href="{{ route('penyelenggara.jenjang.index') }}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i> Kembali
+        </a>
+    </div>
+
+    <div class="card" style="max-width: 620px;">
+        <div class="card-header fw-bold">
+            <i class="bi bi-mortarboard text-primary me-2"></i> Formulir Jenjang Pendidikan
+        </div>
         <div class="card-body">
             <form action="{{ route('penyelenggara.jenjang.store') }}" method="POST">
                 @csrf
@@ -26,10 +37,9 @@
                 </div>
                 <div class="d-flex gap-2">
                     <button type="submit" class="btn btn-primary">Simpan</button>
-                    <a href="{{ route('penyelenggara.jenjang.index') }}" class="btn btn-secondary">Batal</a>
+                    <a href="{{ route('penyelenggara.jenjang.index') }}" class="btn btn-outline-secondary">Batal</a>
                 </div>
             </form>
         </div>
     </div>
-</div>
 @endsection
