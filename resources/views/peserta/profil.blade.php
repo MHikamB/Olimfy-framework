@@ -3,9 +3,16 @@
 @section('title', 'Profil Akun')
 
 @section('content')
-<div class="container-fluid py-4">
-    <div class="card shadow-sm" style="max-width: 700px;">
-        <div class="card-header fw-bold">Edit Biodata &amp; Profil Akademik</div>
+    <div class="mb-4">
+        <h1 class="h4 fw-bold mb-1">Profil Akun Peserta</h1>
+        <p class="text-body-secondary small mb-0">Perbarui biodata dan informasi akademik Anda untuk keperluan pendaftaran lomba.</p>
+    </div>
+
+    <div class="card" style="max-width: 720px;">
+        <div class="card-header fw-bold">
+            <i class="bi bi-person-vcard text-primary me-2" aria-hidden="true"></i>
+            Edit Biodata &amp; Profil Akademik
+        </div>
         <div class="card-body">
             @if ($errors->any())
                 <div class="alert alert-danger" role="alert">
@@ -89,9 +96,10 @@
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
-                <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check2-circle me-1" aria-hidden="true"></i> Simpan Perubahan
+                </button>
             </form>
         </div>
     </div>
-</div>
 @endsection
