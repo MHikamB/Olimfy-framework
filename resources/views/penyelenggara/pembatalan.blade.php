@@ -3,9 +3,9 @@
 @section('title', 'Manajemen Pembatalan Peserta')
 
 @section('content')
-    <div class="mb-3">
-        <h1 class="h4 mb-1">Manajemen Pembatalan Peserta</h1>
-        <p class="text-body-secondary mb-0">
+    <div class="mb-4">
+        <h1 class="h4 fw-bold mb-1">Manajemen Pembatalan Peserta</h1>
+        <p class="text-body-secondary small mb-0">
             Tinjau pengajuan pembatalan pendaftaran peserta dan kelola pengembalian kuota kompetisi.
         </p>
     </div>
@@ -20,10 +20,10 @@
         </div>
     @endif
 
-    <div class="card shadow-sm">
+    <div class="card">
         <div class="card-header">
-            <h2 class="card-title h6 mb-0 fw-bold">
-                <i class="bi bi-x-octagon me-2" aria-hidden="true"></i>
+            <h2 class="h6 mb-0 fw-bold">
+                <i class="bi bi-x-octagon text-danger me-2" aria-hidden="true"></i>
                 Daftar Pengajuan Pembatalan ({{ $cancellations->count() }})
             </h2>
         </div>
