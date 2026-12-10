@@ -3,10 +3,10 @@
 @section('title', 'Pengajuan Pembatalan')
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-            <h1 class="h4 mb-1">Pengajuan Pembatalan Pendaftaran</h1>
-            <p class="text-body-secondary mb-0">Pantau status persetujuan pengajuan pembatalan lomba Anda.</p>
+            <h1 class="h4 fw-bold mb-1">Pengajuan Pembatalan Pendaftaran</h1>
+            <p class="text-body-secondary small mb-0">Pantau status persetujuan pengajuan pembatalan lomba Anda.</p>
         </div>
         <a href="{{ route('peserta.pendaftaran.index') }}" class="btn btn-outline-primary btn-sm">
             <i class="bi bi-journal-check me-1" aria-hidden="true"></i>
@@ -14,10 +14,10 @@
         </a>
     </div>
 
-    <div class="card shadow-sm">
+    <div class="card">
         <div class="card-header">
-            <h2 class="card-title h6 mb-0 fw-bold">
-                <i class="bi bi-x-circle me-2" aria-hidden="true"></i>
+            <h2 class="h6 mb-0 fw-bold">
+                <i class="bi bi-x-circle text-danger me-2" aria-hidden="true"></i>
                 Riwayat Pengajuan Pembatalan ({{ $cancellations->count() }})
             </h2>
         </div>

@@ -1,15 +1,21 @@
 @extends('layouts.guest')
 
+@section('title', $competition->judul . ' - OLIMFY')
+
 @section('content')
-<div class="container my-5">
+<div class="container my-4 my-lg-5">
+    <div class="mb-3">
+        <a href="{{ route('explore') }}" class="text-decoration-none small text-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Kembali ke Jelajah Lomba
+        </a>
+    </div>
     <div class="row g-4">
-        <!-- Konten Utama -->
         <div class="col-lg-8">
-            <div class="card border-0 shadow-sm p-4">
-                <div class="mb-3">
-                    <span class="badge bg-primary me-1">{{ $competition->kategori }}</span>
-                    <span class="badge bg-info text-dark me-1">{{ $competition->jenjang }}</span>
-                    <span class="badge bg-secondary">{{ $competition->mode_pelaksanaan }}</span>
+            <div class="card p-4">
+                <div class="mb-3 d-flex flex-wrap gap-1">
+                    <span class="badge bg-primary-subtle text-primary">{{ $competition->kategori }}</span>
+                    <span class="badge bg-info-subtle text-info-emphasis">{{ $competition->jenjang }}</span>
+                    <span class="badge bg-secondary-subtle text-secondary">{{ $competition->mode_pelaksanaan }}</span>
                 </div>
                 <h2 class="fw-bold mb-2">{{ $competition->judul }}</h2>
                 <p class="text-muted mb-4"><i class="bi bi-patch-check-fill text-primary me-1"></i> Diselenggarakan oleh <strong>{{ $competition->organizer->name ?? 'Panitia Resmi' }}</strong></p>
@@ -47,10 +53,9 @@
             </div>
         </div>
 
-        <!-- Sidebar Informasi Pendaftaran -->
         <div class="col-lg-4">
-            <div class="card border-0 shadow-sm p-4 sticky-top" style="top: 90px;">
-                <h5 class="fw-bold mb-3">Informasi Pendaftaran</h5>
+            <div class="card p-4 sticky-lg-top" style="top: 84px;">
+                <h5 class="fw-bold mb-3 fs-6">Informasi Pendaftaran</h5>
                 <ul class="list-group list-group-flush mb-4">
                     <li class="list-group-item d-flex justify-content-between px-0">
                         <span class="text-muted">Biaya Daftar</span>

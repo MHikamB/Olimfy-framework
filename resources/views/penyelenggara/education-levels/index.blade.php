@@ -3,16 +3,18 @@
 @section('title', 'Master Jenjang Pendidikan')
 
 @section('content')
-<div class="container-fluid py-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4 class="fw-bold mb-0">Data Master: Jenjang Pendidikan</h4>
-        <a href="{{ route('penyelenggara.jenjang.create') }}" class="btn btn-primary">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h1 class="h4 fw-bold mb-1">Data Master: Jenjang Pendidikan</h1>
+            <p class="text-body-secondary small mb-0">Kelola daftar jenjang sasaran peserta untuk kompetisi Anda.</p>
+        </div>
+        <a href="{{ route('penyelenggara.jenjang.create') }}" class="btn btn-primary btn-sm">
             <i class="bi bi-plus-circle me-1"></i> Tambah Jenjang
         </a>
     </div>
 
-    <div class="card shadow-sm">
-        <div class="card-header bg-white">
+    <div class="card">
+        <div class="card-header">
             <form action="{{ route('penyelenggara.jenjang.index') }}" method="GET" class="row g-2">
                 <div class="col-md-4">
                     <input type="text" name="keyword" class="form-control form-control-sm" placeholder="Cari kode atau nama jenjang..." value="{{ request('keyword') }}">
@@ -68,5 +70,4 @@
         </div>
         @endif
     </div>
-</div>
 @endsection

@@ -3,10 +3,10 @@
 @section('title', 'Pendaftaran Saya')
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
-            <h1 class="h4 mb-1">Pendaftaran Saya</h1>
-            <p class="text-body-secondary mb-0">Pantau status kurasi berkas, riwayat tim, dan tagihan pembayaran lomba Anda.</p>
+            <h1 class="h4 fw-bold mb-1">Pendaftaran Saya</h1>
+            <p class="text-body-secondary small mb-0">Pantau status kurasi berkas, riwayat tim, dan tagihan pembayaran lomba Anda.</p>
         </div>
         <div class="d-flex gap-2">
             <a href="{{ route('peserta.pembatalan.index') }}" class="btn btn-outline-danger btn-sm">
@@ -30,10 +30,10 @@
         </div>
     @endif
 
-    <div class="card shadow-sm">
+    <div class="card">
         <div class="card-header">
-            <h2 class="card-title h6 mb-0 fw-bold">
-                <i class="bi bi-journal-check me-2" aria-hidden="true"></i>
+            <h2 class="h6 mb-0 fw-bold">
+                <i class="bi bi-journal-check text-primary me-2" aria-hidden="true"></i>
                 Riwayat Pendaftaran Kompetisi
             </h2>
         </div>
