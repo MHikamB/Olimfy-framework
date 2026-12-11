@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'OLIMFY - Portal Kompetisi & Olimpiade Mahasiswa')</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/olimfy-logo.jpg') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="{{ asset('css/olimfy-theme.css') }}">
@@ -16,8 +17,8 @@
 
     <nav class="navbar navbar-expand-lg navbar-light olimfy-navbar sticky-top">
         <div class="container">
-            <a class="navbar-brand fs-4" href="{{ route('home') }}">
-                <i class="bi bi-trophy-fill text-warning"></i> OLIMFY
+            <a class="navbar-brand fs-4 d-inline-flex align-items-center" href="{{ route('home') }}">
+                <img src="{{ asset('images/olimfy-logo.jpg') }}" alt="Olimfy" height="28" class="me-2 rounded"> OLIMFY
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Buka navigasi">
                 <span class="navbar-toggler-icon"></span>

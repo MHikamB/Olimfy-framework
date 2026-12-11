@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>@yield('title', 'Autentikasi') | OLIMFY</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/olimfy-logo.jpg') }}">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -15,8 +16,8 @@
 </head>
 <body class="olimfy-auth-page">
     <div class="mb-4 text-center">
-        <a href="{{ route('home') }}" class="olimfy-brand fs-3">
-            <i class="bi bi-trophy-fill text-warning"></i> OLIMFY
+        <a href="{{ route('home') }}" class="olimfy-brand fs-3 d-inline-flex align-items-center justify-content-center">
+            <img src="{{ asset('images/olimfy-logo.jpg') }}" alt="Olimfy" height="32" class="me-2 rounded"> OLIMFY
         </a>
     </div>
 

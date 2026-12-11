@@ -4,8 +4,8 @@
             <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#olimfySidebarOffcanvas" aria-controls="olimfySidebarOffcanvas" aria-label="Buka menu navigasi">
                 <i class="bi bi-list fs-5" aria-hidden="true"></i>
             </button>
-            <a href="{{ route('home') }}" class="navbar-brand fs-5 mb-0">
-                <i class="bi bi-trophy-fill text-warning" aria-hidden="true"></i> OLIMFY
+            <a href="{{ route('home') }}" class="navbar-brand fs-5 mb-0 d-inline-flex align-items-center">
+                <img src="{{ asset('images/olimfy-logo.jpg') }}" alt="Olimfy" height="26" class="me-2 rounded"> OLIMFY
             </a>
             <a href="{{ route('explore') }}" class="nav-link d-none d-md-inline-flex align-items-center ms-2 small">
                 <i class="bi bi-compass me-1" aria-hidden="true"></i> Jelajah Lomba
