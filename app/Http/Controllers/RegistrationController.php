@@ -59,9 +59,15 @@ class RegistrationController extends Controller
                 ->with('error', 'Pendaftaran tidak dapat diproses karena lomba sudah ditutup atau kuota penuh.');
         }
 
-        $payment = DB::transaction(function () use ($request, $validated, $competition): Payment {
+        $payment = DB::transaction(function () use ($request, $validated, $competition): ?Payment {
+            $lockedCompetition = Competition::query()->lockForUpdate()->findOrFail($competition->id);
+
+            if ($this->isCompetitionUnavailable($lockedCompetition)) {
+                return null;
+            }
+
             $registration = Registration::create([
-                'competition_id' => $competition->id,
+                'competition_id' => $lockedCompetition->id,
                 'peserta_id' => Auth::id(),
                 'nama_tim' => $validated['nama_tim'],
                 'status_verifikasi' => 'menunggu_verifikasi',
@@ -70,22 +76,28 @@ class RegistrationController extends Controller
             $this->storeTeamMembers($registration, $validated);
             $this->storeRegistrationDocuments($registration, $request);
 
-            $isFree = $competition->biaya_pendaftaran <= 0;
+            $isFree = $lockedCompetition->biaya_pendaftaran <= 0;
 
             $payment = Payment::create([
                 'registration_id' => $registration->id,
                 'paid_by' => $isFree ? Auth::id() : null,
                 'kode_invoice' => sprintf('INV-OLIMFY-%s-%04d', now()->format('Ymd'), $registration->id),
-                'nominal' => $competition->biaya_pendaftaran,
+                'nominal' => $lockedCompetition->biaya_pendaftaran,
                 'metode_pembayaran' => $isFree ? 'Gratis' : 'QRIS / Virtual Account',
                 'status_pembayaran' => $isFree ? 'lunas' : 'menunggu_pembayaran',
                 'waktu_bayar' => $isFree ? now() : null,
             ]);
 
-            $competition->increment('kuota_terisi');
+            $lockedCompetition->increment('kuota_terisi');
 
             return $payment;
         });
+
+        if ($payment === null) {
+            return back()
+                ->withInput()
+                ->with('error', 'Pendaftaran tidak dapat diproses karena lomba sudah ditutup atau kuota penuh.');
+        }
 
         $message = $payment->status_pembayaran === 'lunas'
             ? 'Pendaftaran tim berhasil dikirim dan otomatis lunas (kompetisi gratis).'

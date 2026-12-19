@@ -25,15 +25,15 @@ class OrganizerDashboardController extends Controller
             ->where('status', 'Aktif')
             ->count();
 
-        $totalTimPendaftar = $this->registrationsForOrganizer($organizerId)->count();
+        $stats = $this->registrationsForOrganizer($organizerId)
+            ->selectRaw('COUNT(*) as total_pendaftar')
+            ->selectRaw("SUM(CASE WHEN status_verifikasi = 'menunggu_verifikasi' THEN 1 ELSE 0 END) as menunggu_verifikasi")
+            ->selectRaw("SUM(CASE WHEN status_verifikasi = 'diterima' THEN 1 ELSE 0 END) as tim_lolos")
+            ->first();
 
-        $menungguVerifikasi = $this->registrationsForOrganizer($organizerId)
-            ->where('status_verifikasi', 'menunggu_verifikasi')
-            ->count();
-
-        $timLolos = $this->registrationsForOrganizer($organizerId)
-            ->where('status_verifikasi', 'diterima')
-            ->count();
+        $totalTimPendaftar = (int) ($stats->total_pendaftar ?? 0);
+        $menungguVerifikasi = (int) ($stats->menunggu_verifikasi ?? 0);
+        $timLolos = (int) ($stats->tim_lolos ?? 0);
 
         return view('penyelenggara.dashboard', compact(
             'competitions',

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Competition;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
@@ -17,8 +18,9 @@ class BookmarkController extends Controller
 
     public function toggle(int|string $id)
     {
+        $competition = Competition::findOrFail($id);
         $user = User::findOrFail(Auth::id());
-        $result = $user->bookmarkedCompetitions()->toggle($id);
+        $result = $user->bookmarkedCompetitions()->toggle($competition->id);
 
         $message = count($result['attached']) > 0
             ? 'Lomba berhasil ditambahkan ke daftar simpanan!'
